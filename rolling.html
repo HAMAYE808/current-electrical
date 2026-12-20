@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CURRENT | Rolling Offset Calculator</title>
+
+    <style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+    }
+
+    header {
+        padding: 30px 8%;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 5px;
+    }
+
+    .theme-toggle {
+        flex-shrink: 0;
+    }
+
+    main {
+        max-width: 950px;
+        margin: auto;
+        padding: 60px 25px;
+    }
+
+    .label {
+        color: var(--accent);
+        letter-spacing: 4px;
+        font-size: 14px;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(36px, 6vw, 65px);
+    }
+
+    p {
+        line-height: 1.7;
+    }
+
+    .calculator {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 35px;
+    }
+
+    label {
+        display: block;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 18px;
+        background: var(--input-background);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 18px;
+    }
+
+    .calculator button {
+        width: 100%;
+        padding: 20px;
+        margin-top: 25px;
+        background: var(--accent);
+        color: var(--button-text);
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .calculator button:hover {
+        filter: brightness(1.12);
+    }
+
+    .results {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .result {
+        background: var(--surface-secondary);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 25px 15px;
+        text-align: center;
+    }
+
+    .result small {
+        color: var(--text-muted);
+        font-size: 12px;
+    }
+
+    .result strong {
+        display: block;
+        color: var(--accent);
+        font-size: 28px;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .diagram {
+        background: #101014;
+        color: #f5f3eb;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 30px;
+    }
+
+    svg {
+        width: 100%;
+        height: auto;
+    }
+
+    .note {
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    .diagram .note {
+        color: #c4b5fd;
+    }
+
+    #error {
+        color: #fca5a5;
+    }
+
+    body.light-mode #error {
+        color: #B91C1C;
+    }
+
+    footer {
+        padding: 30px 8%;
+        color: var(--accent);
+        letter-spacing: 3px;
+    }
+
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">CURRENT</a>
+    <button
+    id="themeToggle"
+    class="theme-toggle"
+    type="button"
+    onclick="toggleTheme()"
+    aria-label="Switch to light mode"
+    title="Switch theme">
+
+    &#9728;
+
+</button>
+</header>
+
+<main>
+
+    <div class="label">
+        THE ELECTRICIAN'S TOOLBOX
+    </div>
+
+    <h1>Rolling Offset Calculator</h1>
+
+    <p>
+        Calculate the true offset, roll angle,
+        bend spacing and approximate shrink when
+        conduit changes position across two planes.
+    </p>
+
+    <div class="calculator">
+
+        <label for="rise">
+            Vertical Rise (Inches)
+        </label>
+
+        <input type="number" id="rise"
+               placeholder="Example: 6"
+               min="0" step="any">
+
+        <label for="horizontal">
+            Horizontal Offset (Inches)
+        </label>
+
+        <input type="number" id="horizontal"
+               placeholder="Example: 8"
+               min="0" step="any">
+
+        <label for="angle">
+            Bend Angle
+        </label>
+
+        <select id="angle">
+            <option value="10">10°</option>
+            <option value="22.5">22.5°</option>
+            <option value="30" selected>30°</option>
+            <option value="45">45°</option>
+            <option value="60">60°</option>
+        </select>
+
+        <button onclick="calculateRolling()">
+            CALCULATE ROLLING OFFSET
+        </button>
+
+        <p id="error" role="alert"></p>
+
+        <div class="results" aria-live="polite">
+
+            <div class="result">
+                <small>TRUE OFFSET</small>
+                <strong id="trueOffset">--</strong>
+            </div>
+
+            <div class="result">
+                <small>ROLL ANGLE FROM HORIZONTAL</small>
+                <strong id="rollAngle">--</strong>
+            </div>
+
+            <div class="result">
+                <small>BEND MULTIPLIER</small>
+                <strong id="multiplier">--</strong>
+            </div>
+
+            <div class="result">
+                <small>DISTANCE BETWEEN MARKS</small>
+                <strong id="spacing">--</strong>
+            </div>
+
+            <div class="result">
+                <small>APPROXIMATE SHRINK</small>
+                <strong id="shrink">--</strong>
+            </div>
+
+        </div>
+
+        <div class="diagram">
+
+            <svg viewBox="0 0 600 360"
+                 role="img"
+                 aria-label="Rolling offset right triangle viewed along the conduit run">
+
+                <!-- Horizontal offset -->
+
+                <line x1="100" y1="280"
+                      x2="470" y2="280"
+                      stroke="#c4b5fd"
+                      stroke-width="4"
+                      stroke-dasharray="8,5"/>
+
+                <!-- Vertical rise -->
+
+                <line x1="470" y1="280"
+                      x2="470" y2="65"
+                      stroke="#c4b5fd"
+                      stroke-width="4"
+                      stroke-dasharray="8,5"/>
+
+                <!-- True offset -->
+
+                <line x1="100" y1="280"
+                      x2="470" y2="65"
+                      stroke="#A3E635"
+                      stroke-width="8"
+                      stroke-linecap="round"/>
+
+                <!-- Right angle -->
+
+                <polyline
+                    points="445,280 445,255 470,255"
+                    fill="none"
+                    stroke="#f5f3eb"
+                    stroke-width="2"/>
+
+                <!-- Roll angle arc -->
+
+                <path d="M 160 280 A 60 60 0 0 0 152 250"
+                      fill="none"
+                      stroke="#f5f3eb"
+                      stroke-width="2"/>
+
+                <g fill="#f5f3eb" font-size="17">
+
+                    <text x="285" y="320"
+                          text-anchor="middle">
+                        Horizontal Offset
+                    </text>
+
+                    <text x="490" y="165">
+                        Rise
+                    </text>
+
+                    <text x="165" y="260">
+                        Roll Angle
+                    </text>
+
+                </g>
+
+                <text x="265" y="145"
+                      fill="#A3E635"
+                      font-size="20"
+                      text-anchor="middle"
+                      transform="rotate(-30 265 145)">
+                    True Offset
+                </text>
+
+                <circle cx="100" cy="280"
+                        r="8" fill="#f5f3eb"/>
+
+                <circle cx="470" cy="65"
+                        r="8" fill="#f5f3eb"/>
+
+            </svg>
+
+        </div>
+
+        <p class="note">
+            Diagram shows the offset viewed along the
+            original conduit run. It is illustrative
+            and not to scale.
+        </p>
+
+    </div>
+
+    <p class="note">
+        The roll angle is measured from horizontal
+        toward vertical. Determine the actual direction
+        of the roll from your installation layout.
+        Calculations use idealized centerline geometry.
+        Verify marking distances, bend radius and
+        springback using your specific bender.
+    </p>
+
+</main>
+
+<footer>
+    CURRENT &mdash; THE ELECTRICAL TRADE
+</footer>
+
+<script>
+
+    function calculateRolling() {
+
+        const rise =
+            document.getElementById("rise").valueAsNumber;
+
+        const horizontal =
+            document.getElementById("horizontal").valueAsNumber;
+
+        const angle =
+            Number(document.getElementById("angle").value);
+
+        const error =
+            document.getElementById("error");
+
+        if (
+            !Number.isFinite(rise) ||
+            !Number.isFinite(horizontal) ||
+            rise < 0 ||
+            horizontal < 0 ||
+            (rise === 0 && horizontal === 0)
+        ) {
+
+            error.textContent =
+                "Enter valid offset dimensions.";
+
+            ["trueOffset", "rollAngle", "multiplier",
+             "spacing", "shrink"].forEach(id => {
+
+                document.getElementById(id).textContent = "--";
+
+            });
+
+            return;
+        }
+
+        error.textContent = "";
+
+        const radians = angle * Math.PI / 180;
+
+        const trueOffset =
+            Math.hypot(rise, horizontal);
+
+        const rollAngle =
+            Math.atan2(rise, horizontal) * 180 / Math.PI;
+
+        const multiplier =
+            1 / Math.sin(radians);
+
+        const spacing =
+            trueOffset * multiplier;
+
+        const shrink =
+            trueOffset * Math.tan(radians / 2);
+
+        document.getElementById("trueOffset").textContent =
+            trueOffset.toFixed(2) + '"';
+
+        document.getElementById("rollAngle").textContent =
+            rollAngle.toFixed(2) + "°";
+
+        document.getElementById("multiplier").textContent =
+            multiplier.toFixed(2) + "x";
+
+        document.getElementById("spacing").textContent =
+            spacing.toFixed(2) + '"';
+
+        document.getElementById("shrink").textContent =
+            shrink.toFixed(2) + '"';
+
+    }
+
+</script>
+
+</body>
+</html>

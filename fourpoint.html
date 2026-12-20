@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CURRENT | Four-Point Saddle Calculator</title>
+
+   <style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+    }
+
+    header {
+        padding: 30px 8%;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 5px;
+    }
+
+    .theme-toggle {
+        flex-shrink: 0;
+    }
+
+    main {
+        max-width: 950px;
+        margin: auto;
+        padding: 60px 25px;
+    }
+
+    .label {
+        color: var(--accent);
+        letter-spacing: 4px;
+        font-size: 14px;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(36px, 6vw, 65px);
+    }
+
+    p {
+        line-height: 1.7;
+    }
+
+    .calculator {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 35px;
+    }
+
+    label {
+        display: block;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 18px;
+        background: var(--input-background);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 18px;
+    }
+
+    .calculator button {
+        width: 100%;
+        padding: 20px;
+        margin-top: 25px;
+        background: var(--accent);
+        color: var(--button-text);
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .calculator button:hover {
+        filter: brightness(1.12);
+    }
+
+    .results {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .result {
+        background: var(--surface-secondary);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 25px 15px;
+        text-align: center;
+    }
+
+    .result small {
+        color: var(--text-muted);
+        font-size: 12px;
+    }
+
+    .result strong {
+        display: block;
+        color: var(--accent);
+        font-size: 28px;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .diagram {
+        background: #101014;
+        color: #f5f3eb;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 30px;
+    }
+
+    svg {
+        width: 100%;
+        height: auto;
+    }
+
+    .note {
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    .diagram .note {
+        color: #c4b5fd;
+    }
+
+    #error {
+        color: #fca5a5;
+    }
+
+    body.light-mode #error {
+        color: #B91C1C;
+    }
+
+    footer {
+        padding: 30px 8%;
+        color: var(--accent);
+        letter-spacing: 3px;
+    }
+
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">CURRENT</a>
+    <button
+    id="themeToggle"
+    class="theme-toggle"
+    type="button"
+    onclick="toggleTheme()"
+    aria-label="Switch to light mode"
+    title="Switch theme">
+
+    &#9728;
+
+</button>
+</header>
+
+<main>
+
+    <div class="label">
+        THE ELECTRICIAN'S TOOLBOX
+    </div>
+
+    <h1>Four-Point Saddle Calculator</h1>
+
+    <p>
+        Estimate bend spacing and shrink for a
+        four-point conduit saddle around an obstruction.
+    </p>
+
+    <div class="calculator">
+
+        <label for="rise">
+            Required Saddle Rise (Inches)
+        </label>
+
+        <input type="number" id="rise"
+               placeholder="Example: 6"
+               min="0" step="any">
+
+        <label for="width">
+            Obstruction Width (Inches)
+        </label>
+
+        <input type="number" id="width"
+               placeholder="Example: 12"
+               min="0" step="any">
+
+        <label for="clearance">
+            Additional Horizontal Clearance Per Side (Inches)
+        </label>
+
+        <input type="number" id="clearance"
+               value="2" min="0" step="any">
+
+        <label for="angle">Bend Angle</label>
+
+        <select id="angle">
+            <option value="10">10°</option>
+            <option value="22.5">22.5°</option>
+            <option value="30" selected>30°</option>
+            <option value="45">45°</option>
+            <option value="60">60°</option>
+        </select>
+
+        <button onclick="calculateSaddle()">
+            CALCULATE SADDLE
+        </button>
+
+        <p id="error" role="alert"></p>
+
+        <div class="results" aria-live="polite">
+
+            <div class="result">
+                <small>MULTIPLIER</small>
+                <strong id="multiplier">--</strong>
+            </div>
+
+            <div class="result">
+                <small>OFFSET MARK SPACING</small>
+                <strong id="spacing">--</strong>
+            </div>
+
+            <div class="result">
+                <small>FLAT TOP LENGTH</small>
+                <strong id="topLength">--</strong>
+            </div>
+
+            <div class="result">
+                <small>APPROX. TOTAL SHRINK</small>
+                <strong id="shrink">--</strong>
+            </div>
+
+        </div>
+
+        <div class="diagram">
+
+            <svg viewBox="0 0 700 340"
+                 role="img"
+                 aria-label="Four-point saddle with four bends over an obstruction">
+
+                <rect x="280" y="175"
+                      width="140" height="95"
+                      rx="5" fill="#594475"/>
+
+                <text x="350" y="225"
+                      fill="white" font-size="17"
+                      text-anchor="middle">
+                    Obstruction
+                </text>
+
+                <polyline
+                    points="40,270 150,270 260,130 440,130 550,270 660,270"
+                    fill="none"
+                    stroke="#A3E635"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+
+                <g fill="#f5f3eb">
+                    <circle cx="150" cy="270" r="8"/>
+                    <circle cx="260" cy="130" r="8"/>
+                    <circle cx="440" cy="130" r="8"/>
+                    <circle cx="550" cy="270" r="8"/>
+                </g>
+
+                <g fill="#f5f3eb"
+                   font-size="17"
+                   text-anchor="middle">
+
+                    <text x="150" y="305">Bend 1</text>
+                    <text x="260" y="105">Bend 2</text>
+                    <text x="440" y="105">Bend 3</text>
+                    <text x="550" y="305">Bend 4</text>
+
+                </g>
+
+                <line x1="260" y1="65"
+                      x2="440" y2="65"
+                      stroke="#c4b5fd"
+                      stroke-dasharray="6,5"/>
+
+                <text x="350" y="48"
+                      fill="#c4b5fd"
+                      font-size="17"
+                      text-anchor="middle">
+                    Flat Top Length
+                </text>
+
+            </svg>
+
+        </div>
+
+        <p class="note">
+            Diagram is illustrative and not to scale.
+            Offset spacing applies to bends 1–2 and 3–4.
+        </p>
+
+    </div>
+
+    <p class="note">
+        Calculations use idealized centerline geometry.
+        Actual marking distances and clearance depend on
+        conduit diameter, bend radius, bender reference
+        marks and springback. Verify measurements using
+        your specific bender before bending.
+    </p>
+
+</main>
+
+<footer>
+    CURRENT &mdash; THE ELECTRICAL TRADE
+</footer>
+
+<script>
+
+    function calculateSaddle() {
+
+        const rise =
+            document.getElementById("rise").valueAsNumber;
+
+        const width =
+            document.getElementById("width").valueAsNumber;
+
+        const clearance =
+            document.getElementById("clearance").valueAsNumber;
+
+        const angle =
+            Number(document.getElementById("angle").value);
+
+        const error = document.getElementById("error");
+
+        if (
+            !Number.isFinite(rise) ||
+            !Number.isFinite(width) ||
+            !Number.isFinite(clearance) ||
+            rise <= 0 ||
+            width <= 0 ||
+            clearance < 0
+        ) {
+            error.textContent =
+                "Enter valid dimensions before calculating.";
+
+            ["multiplier", "spacing", "topLength", "shrink"]
+                .forEach(id => {
+                    document.getElementById(id).textContent = "--";
+                });
+
+            return;
+        }
+
+        error.textContent = "";
+
+        const radians = angle * Math.PI / 180;
+
+        const multiplier = 1 / Math.sin(radians);
+
+        const spacing = rise * multiplier;
+
+        const topLength = width + (clearance * 2);
+
+        const shrink =
+            2 * rise * Math.tan(radians / 2);
+
+        document.getElementById("multiplier").textContent =
+            multiplier.toFixed(2) + "x";
+
+        document.getElementById("spacing").textContent =
+            spacing.toFixed(2) + '"';
+
+        document.getElementById("topLength").textContent =
+            topLength.toFixed(2) + '"';
+
+        document.getElementById("shrink").textContent =
+            shrink.toFixed(2) + '"';
+
+    }
+
+</script>
+
+</body>
+</html>

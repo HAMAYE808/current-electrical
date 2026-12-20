@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CURRENT | Voltage Drop Calculator</title>
+
+    <style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+    }
+
+    header {
+        padding: 30px 8%;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 5px;
+    }
+
+    .theme-toggle {
+        flex-shrink: 0;
+    }
+
+    main {
+        max-width: 950px;
+        margin: auto;
+        padding: 60px 25px;
+    }
+
+    .label {
+        color: var(--accent);
+        letter-spacing: 4px;
+        font-size: 14px;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(36px, 6vw, 65px);
+    }
+
+    p {
+        line-height: 1.7;
+    }
+
+    .calculator {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 35px;
+    }
+
+    label {
+        display: block;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 18px;
+        background: var(--input-background);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 18px;
+    }
+
+    .calculator button {
+        width: 100%;
+        padding: 20px;
+        margin-top: 25px;
+        background: var(--accent);
+        color: var(--button-text);
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .calculator button:hover {
+        filter: brightness(1.12);
+    }
+
+    .results {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .result {
+        background: var(--surface-secondary);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 25px 15px;
+        text-align: center;
+    }
+
+    .result small {
+        color: var(--text-muted);
+        font-size: 12px;
+    }
+
+    .result strong {
+        display: block;
+        color: var(--accent);
+        font-size: 28px;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .diagram {
+        background: #101014;
+        color: #f5f3eb;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 30px;
+    }
+
+    svg {
+        width: 100%;
+        height: auto;
+    }
+
+    .meter {
+        height: 25px;
+        background: var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+        margin-top: 15px;
+    }
+
+    #meterFill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        transition: width 0.4s, background 0.4s;
+    }
+
+    #status {
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .note {
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    .diagram .note {
+        color: #c4b5fd;
+    }
+
+    #error {
+        color: #fca5a5;
+    }
+
+    body.light-mode #error {
+        color: #B91C1C;
+    }
+
+    footer {
+        padding: 30px 8%;
+        color: var(--accent);
+        letter-spacing: 3px;
+    }
+
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">CURRENT</a>
+    <button
+    id="themeToggle"
+    class="theme-toggle"
+    type="button"
+    onclick="toggleTheme()"
+    aria-label="Switch to light mode"
+    title="Switch theme">
+
+    &#9728;
+
+</button>
+</header>
+
+<main>
+
+    <div class="label">
+        THE ELECTRICIAN'S TOOLBOX
+    </div>
+
+    <h1>Voltage Drop Calculator</h1>
+
+    <p>
+        Estimate voltage loss across electrical conductors
+        based on wire size, material, current and distance.
+    </p>
+
+    <div class="calculator">
+
+        <label for="voltage">System Voltage</label>
+
+        <select id="voltage">
+            <option value="120">120 V</option>
+            <option value="208">208 V</option>
+            <option value="240">240 V</option>
+            <option value="277">277 V</option>
+            <option value="480">480 V</option>
+        </select>
+
+        <label for="phase">Circuit Type</label>
+
+        <select id="phase">
+            <option value="single">Single-Phase</option>
+            <option value="three">Three-Phase</option>
+        </select>
+
+        <label for="material">Conductor Material</label>
+
+        <select id="material">
+            <option value="copper">Copper</option>
+            <option value="aluminum">Aluminum</option>
+        </select>
+
+        <label for="wire">Conductor Size</label>
+
+        <select id="wire">
+            <option value="4110">14 AWG</option>
+            <option value="6530" selected>12 AWG</option>
+            <option value="10380">10 AWG</option>
+            <option value="16510">8 AWG</option>
+            <option value="26240">6 AWG</option>
+            <option value="41740">4 AWG</option>
+            <option value="52620">3 AWG</option>
+            <option value="66360">2 AWG</option>
+            <option value="83690">1 AWG</option>
+            <option value="105600">1/0 AWG</option>
+            <option value="133100">2/0 AWG</option>
+            <option value="167800">3/0 AWG</option>
+            <option value="211600">4/0 AWG</option>
+            <option value="250000">250 kcmil</option>
+            <option value="300000">300 kcmil</option>
+            <option value="350000">350 kcmil</option>
+            <option value="400000">400 kcmil</option>
+            <option value="500000">500 kcmil</option>
+        </select>
+
+        <label for="amps">Load Current (Amps)</label>
+
+        <input type="number" id="amps"
+               placeholder="Example: 20"
+               min="0" step="any">
+
+        <label for="distance">
+            One-Way Circuit Distance (Feet)
+        </label>
+
+        <input type="number" id="distance"
+               placeholder="Example: 100"
+               min="0" step="any">
+
+        <button onclick="calculateVoltage()">
+            CALCULATE VOLTAGE DROP
+        </button>
+
+        <p id="error" role="alert"></p>
+
+        <div class="results" aria-live="polite">
+
+            <div class="result">
+                <small>VOLTAGE DROP</small>
+                <strong id="drop">--</strong>
+            </div>
+
+            <div class="result">
+                <small>VOLTAGE DROP PERCENTAGE</small>
+                <strong id="percent">--</strong>
+            </div>
+
+            <div class="result">
+                <small>ESTIMATED LOAD VOLTAGE</small>
+                <strong id="loadVoltage">--</strong>
+            </div>
+
+        </div>
+
+        <div class="diagram">
+
+            <svg viewBox="0 0 700 230"
+                 role="img"
+                 aria-label="Voltage drop between electrical source and load">
+
+                <rect x="20" y="65"
+                      width="150" height="100"
+                      rx="10" fill="#24153d"
+                      stroke="#594475"/>
+
+                <text x="95" y="100"
+                      fill="white"
+                      font-size="17"
+                      text-anchor="middle">
+                    SOURCE
+                </text>
+
+                <text id="sourceDisplay"
+                      x="95" y="135"
+                      fill="#A3E635"
+                      font-size="24"
+                      text-anchor="middle">
+                    -- V
+                </text>
+
+                <line x1="170" y1="115"
+                      x2="530" y2="115"
+                      stroke="#A3E635"
+                      stroke-width="7"/>
+
+                <polygon points="530,115 510,103 510,127"
+                         fill="#A3E635"/>
+
+                <text x="350" y="75"
+                      fill="#c4b5fd"
+                      font-size="17"
+                      text-anchor="middle">
+                    CONDUCTOR
+                </text>
+
+                <text id="lossDisplay"
+                      x="350" y="155"
+                      fill="#fca5a5"
+                      font-size="20"
+                      text-anchor="middle">
+                    -- V DROP
+                </text>
+
+                <rect x="530" y="65"
+                      width="150" height="100"
+                      rx="10" fill="#24153d"
+                      stroke="#594475"/>
+
+                <text x="605" y="100"
+                      fill="white"
+                      font-size="17"
+                      text-anchor="middle">
+                    LOAD
+                </text>
+
+                <text id="loadDisplay"
+                      x="605" y="135"
+                      fill="#A3E635"
+                      font-size="24"
+                      text-anchor="middle">
+                    -- V
+                </text>
+
+            </svg>
+
+            <p>Voltage Drop Indicator (0–10%+)</p>
+
+            <div class="meter">
+                <div id="meterFill"></div>
+            </div>
+
+            <p id="status">
+                Enter circuit information to begin.
+            </p>
+
+        </div>
+
+        <p class="note">
+            Green: 3% or less.
+            Yellow: above 3% through 5%.
+            Red: above 5%.
+            These are reference thresholds, not a
+            determination of code compliance.
+        </p>
+
+    </div>
+
+    <p class="note">
+        This calculator uses approximate conductor resistance
+        constants of 12.9 for copper and 21.2 for aluminum.
+        Results assume a simplified resistance-based model,
+        unity power factor and balanced three-phase loads.
+        Conductor temperature, reactance, installation conditions,
+        ampacity and applicable electrical codes must be
+        evaluated separately.
+    </p>
+
+</main>
+
+<footer>
+    CURRENT &mdash; THE ELECTRICAL TRADE
+</footer>
+
+<script>
+
+    function calculateVoltage() {
+
+        const voltage =
+            Number(document.getElementById("voltage").value);
+
+        const phase =
+            document.getElementById("phase").value;
+
+        const material =
+            document.getElementById("material").value;
+
+        const wire =
+            Number(document.getElementById("wire").value);
+
+        const amps =
+            document.getElementById("amps").valueAsNumber;
+
+        const distance =
+            document.getElementById("distance").valueAsNumber;
+
+        const error =
+            document.getElementById("error");
+
+        const status =
+            document.getElementById("status");
+
+        const meter =
+            document.getElementById("meterFill");
+
+        function resetResults() {
+
+            ["drop", "percent", "loadVoltage"].forEach(id => {
+                document.getElementById(id).textContent = "--";
+            });
+
+            document.getElementById("sourceDisplay").textContent =
+                "-- V";
+
+            document.getElementById("lossDisplay").textContent =
+                "-- V DROP";
+
+            document.getElementById("loadDisplay").textContent =
+                "-- V";
+
+            meter.style.width = "0%";
+
+            status.textContent = "Check circuit information.";
+            status.style.color = "#fca5a5";
+
+        }
+
+        if (
+            !Number.isFinite(amps) ||
+            !Number.isFinite(distance) ||
+            amps <= 0 ||
+            distance <= 0
+        ) {
+            error.textContent =
+                "Enter valid current and distance values.";
+
+            resetResults();
+            return;
+        }
+
+        if (
+            phase === "three" &&
+            (voltage === 120 || voltage === 277)
+        ) {
+            error.textContent =
+                "For typical three-phase systems, select line-to-line voltage.";
+
+            resetResults();
+            return;
+        }
+
+        const K = material === "copper" ? 12.9 : 21.2;
+
+        const factor = phase === "single" ? 2 : Math.sqrt(3);
+
+        const drop =
+            (factor * K * amps * distance) / wire;
+
+        const percent =
+            (drop / voltage) * 100;
+
+        const loadVoltage =
+            voltage - drop;
+
+        if (
+            !Number.isFinite(drop) ||
+            loadVoltage <= 0
+        ) {
+            error.textContent =
+                "Estimated drop equals or exceeds source voltage. Review your inputs.";
+
+            resetResults();
+            return;
+        }
+
+        error.textContent = "";
+
+        document.getElementById("drop").textContent =
+            drop.toFixed(2) + " V";
+
+        document.getElementById("percent").textContent =
+            percent.toFixed(2) + "%";
+
+        document.getElementById("loadVoltage").textContent =
+            loadVoltage.toFixed(2) + " V";
+
+        document.getElementById("sourceDisplay").textContent =
+            voltage + " V";
+
+        document.getElementById("lossDisplay").textContent =
+            drop.toFixed(2) + " V DROP";
+
+        document.getElementById("loadDisplay").textContent =
+            loadVoltage.toFixed(2) + " V";
+
+        meter.style.width =
+            Math.min(percent * 10, 100) + "%";
+
+        if (percent <= 3) {
+
+            meter.style.background = "#A3E635";
+            status.style.color = "#A3E635";
+
+            status.textContent =
+                "Within 3% reference target";
+
+        } else if (percent <= 5) {
+
+            meter.style.background = "#facc15";
+            status.style.color = "#facc15";
+
+            status.textContent =
+                "Caution: Above 3%";
+
+        } else {
+
+            meter.style.background = "#ef4444";
+            status.style.color = "#ef4444";
+
+            status.textContent =
+                "High voltage drop: Above 5%";
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

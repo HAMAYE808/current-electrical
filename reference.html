@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CURRENT | Bending Reference Guide</title>
+
+   <style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+    }
+
+    header {
+        padding: 30px 8%;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 5px;
+    }
+
+    .theme-toggle {
+        flex-shrink: 0;
+    }
+
+    main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 60px 25px;
+    }
+
+    .label {
+        color: var(--accent);
+        letter-spacing: 4px;
+        font-size: 14px;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(36px, 6vw, 65px);
+    }
+
+    h2, h3 {
+        color: var(--accent);
+    }
+
+    p {
+        line-height: 1.7;
+    }
+
+    input {
+        width: 100%;
+        padding: 20px;
+        margin: 20px 0;
+        background: var(--input-background);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 18px;
+    }
+
+    input::placeholder {
+        color: var(--text-muted);
+    }
+
+    details {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+
+    summary {
+        padding: 25px;
+        color: var(--accent);
+        font-size: 21px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    summary:hover {
+        background: var(--surface-secondary);
+    }
+
+    summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -4px;
+    }
+
+    .content {
+        padding: 0 25px 25px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+    }
+
+    th, td {
+        padding: 16px;
+        border: 1px solid var(--border);
+        text-align: center;
+    }
+
+    th {
+        background: var(--surface-secondary);
+        color: var(--accent);
+    }
+
+    tr:nth-child(even) {
+        background: var(--surface-secondary);
+    }
+
+    .diagram {
+        background: #101014;
+        color: #f5f3eb;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+    }
+
+    .diagram h2,
+    .diagram h3,
+    .diagram strong {
+        color: #A3E635;
+    }
+
+    svg {
+        width: 100%;
+        height: auto;
+    }
+
+    .note {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    .diagram .note {
+        color: #c4b5fd;
+    }
+
+    .tool-link {
+        display: inline-block;
+        padding: 15px 20px;
+        background: var(--accent);
+        color: var(--button-text);
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 6px;
+        margin-top: 15px;
+    }
+
+    .tool-link:hover {
+        filter: brightness(1.12);
+    }
+
+    .term {
+        border-bottom: 1px solid var(--border);
+        padding: 15px 0;
+    }
+
+    .term:last-child {
+        border-bottom: none;
+    }
+
+    .term strong {
+        color: var(--accent);
+    }
+
+    #noResults {
+        display: none;
+        color: var(--text-muted);
+        text-align: center;
+    }
+
+    footer {
+        padding: 30px 8%;
+        color: var(--accent);
+        letter-spacing: 3px;
+    }
+
+    @media (max-width: 500px) {
+
+        th, td {
+            padding: 10px;
+            font-size: 13px;
+        }
+
+        summary {
+            font-size: 18px;
+            padding: 18px;
+        }
+
+        .content {
+            padding: 0 15px 15px;
+        }
+
+    }
+
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">CURRENT</a>
+    <button
+    id="themeToggle"
+    class="theme-toggle"
+    type="button"
+    onclick="toggleTheme()"
+    aria-label="Switch to light mode"
+    title="Switch theme">
+
+    &#9728;
+
+</button>
+</header>
+
+<main>
+
+    <div class="label">
+        THE ELECTRICIAN'S TOOLBOX
+    </div>
+
+    <h1>Conduit Bending Reference Guide</h1>
+
+    <p>
+        Your quick-reference resource for conduit bending
+        multipliers, shrink, deducts, terminology and
+        common bending techniques.
+    </p>
+
+    <input type="search"
+           id="search"
+           placeholder="Search multipliers, saddles, deducts..."
+           aria-label="Search bending reference guide"
+           oninput="searchGuide()">
+
+    <!-- OFFSET SECTION -->
+
+    <details class="reference" open>
+
+        <summary>01 — Offset Multipliers &amp; Shrink</summary>
+
+        <div class="content">
+
+            <p>
+                An offset changes the position of a conduit
+                while keeping its beginning and ending
+                sections parallel.
+            </p>
+
+            <div class="table-wrap">
+
+                <table>
+                    <tr>
+                        <th>Angle</th>
+                        <th>Multiplier</th>
+                        <th>Theoretical Shrink per Inch</th>
+                    </tr>
+
+                    <tr>
+                        <td>10°</td>
+                        <td>5.76</td>
+                        <td>0.087″</td>
+                    </tr>
+
+                    <tr>
+                        <td>15°</td>
+                        <td>3.86</td>
+                        <td>0.132″</td>
+                    </tr>
+
+                    <tr>
+                        <td>22.5°</td>
+                        <td>2.61</td>
+                        <td>0.199″</td>
+                    </tr>
+
+                    <tr>
+                        <td>30°</td>
+                        <td>2.00</td>
+                        <td>0.268″</td>
+                    </tr>
+
+                    <tr>
+                        <td>45°</td>
+                        <td>1.41</td>
+                        <td>0.414″</td>
+                    </tr>
+
+                    <tr>
+                        <td>60°</td>
+                        <td>1.15</td>
+                        <td>0.577″</td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <div class="diagram">
+
+                <svg viewBox="0 0 600 250"
+                     role="img"
+                     aria-label="Two-bend conduit offset">
+
+                    <polyline
+                        points="30,190 180,190 400,65 570,65"
+                        fill="none"
+                        stroke="#A3E635"
+                        stroke-width="12"
+                        stroke-linejoin="round"
+                        stroke-linecap="round"/>
+
+                    <circle cx="180" cy="190"
+                            r="8" fill="white"/>
+
+                    <circle cx="400" cy="65"
+                            r="8" fill="white"/>
+
+                    <g fill="white" font-size="17">
+
+                        <text x="145" y="225">
+                            Bend 1
+                        </text>
+
+                        <text x="375" y="40">
+                            Bend 2
+                        </text>
+
+                        <text x="270" y="105">
+                            Spacing
+                        </text>
+
+                        <text x="460" y="140">
+                            Rise
+                        </text>
+
+                    </g>
+
+                    <line x1="450" y1="65"
+                          x2="450" y2="190"
+                          stroke="white"
+                          stroke-dasharray="6,5"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Formulas</h3>
+
+            <p>Multiplier = 1 / sin(bend angle)</p>
+
+            <p>Spacing = Rise × Multiplier</p>
+
+            <p>Shrink = Rise × tan(bend angle / 2)</p>
+
+            <p class="note">
+                These are theoretical centerline values.
+                Rounded field constants and actual bender
+                measurements may differ.
+            </p>
+
+            <a class="tool-link" href="conduit.html">
+                OPEN OFFSET CALCULATOR →
+            </a>
+
+        </div>
+
+    </details>
+
+    <!-- STUB UP SECTION -->
+
+    <details class="reference">
+
+        <summary>02 — 90° Stub-Up Reference</summary>
+
+        <div class="content">
+
+            <p>
+                A stub-up is a 90-degree bend commonly
+                used to transition conduit from a horizontal
+                run to a vertical run.
+            </p>
+
+            <h3>Common Hand Bender Take-Up Examples</h3>
+
+            <div class="table-wrap">
+
+                <table>
+                    <tr>
+                        <th>EMT Size</th>
+                        <th>Typical Take-Up</th>
+                    </tr>
+
+                    <tr>
+                        <td>1/2″</td>
+                        <td>5″</td>
+                    </tr>
+
+                    <tr>
+                        <td>3/4″</td>
+                        <td>6″</td>
+                    </tr>
+
+                    <tr>
+                        <td>1″</td>
+                        <td>8″</td>
+                    </tr>
+
+                    <tr>
+                        <td>1-1/4″</td>
+                        <td>11″</td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <div class="diagram">
+
+                <svg viewBox="0 0 600 300"
+                     role="img"
+                     aria-label="Ninety degree conduit stub-up">
+
+                    <path d="M 60 245 H 360
+                             Q 440 245 440 165
+                             V 30"
+                          fill="none"
+                          stroke="#A3E635"
+                          stroke-width="12"
+                          stroke-linecap="round"/>
+
+                    <line x1="500" y1="30"
+                          x2="500" y2="245"
+                          stroke="white"
+                          stroke-dasharray="6,5"/>
+
+                    <text x="515" y="140"
+                          fill="white"
+                          font-size="17">
+                        Stub
+                    </text>
+
+                    <text x="150" y="275"
+                          fill="white"
+                          font-size="17">
+                        Horizontal Run
+                    </text>
+
+                </svg>
+
+            </div>
+
+            <h3>Formula</h3>
+
+            <p>Bend Mark = Desired Stub Height − Take-Up</p>
+
+            <p>Example: 18″ − 5″ = 13″</p>
+
+            <p class="note">
+                These take-up values are common examples,
+                not universal specifications. Always use
+                the take-up marked on your specific bender
+                or provided by its manufacturer.
+            </p>
+
+            <a class="tool-link" href="stub.html">
+                OPEN STUB-UP CALCULATOR →
+            </a>
+
+        </div>
+
+    </details>
+
+    <!-- SADDLE SECTION -->
+
+    <details class="reference">
+
+        <summary>03 — Three-Point Saddles</summary>
+
+        <div class="content">
+
+            <p>
+                A three-point saddle allows conduit to
+                pass over an obstruction and return
+                to its original path.
+            </p>
+
+            <div class="table-wrap">
+
+                <table>
+                    <tr>
+                        <th>Center Bend</th>
+                        <th>Outer Bends</th>
+                        <th>Center-to-Outer Multiplier</th>
+                    </tr>
+
+                    <tr>
+                        <td>30°</td>
+                        <td>15°</td>
+                        <td>3.86</td>
+                    </tr>
+
+                    <tr>
+                        <td>45°</td>
+                        <td>22.5°</td>
+                        <td>2.61</td>
+                    </tr>
+
+                    <tr>
+                        <td>60°</td>
+                        <td>30°</td>
+                        <td>2.00</td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <div class="diagram">
+
+                <svg viewBox="0 0 600 250"
+                     role="img"
+                     aria-label="Three-point saddle">
+
+                    <rect x="270" y="150"
+                          width="60" height="50"
+                          fill="#594475"/>
+
+                    <polyline
+                        points="30,200 150,200 300,65 450,200 570,200"
+                        fill="none"
+                        stroke="#A3E635"
+                        stroke-width="12"
+                        stroke-linejoin="round"
+                        stroke-linecap="round"/>
+
+                    <g fill="white" font-size="17"
+                       text-anchor="middle">
+
+                        <text x="150" y="230">Outer</text>
+                        <text x="300" y="40">Center</text>
+                        <text x="450" y="230">Outer</text>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+            <p class="note">
+                Spacing multipliers represent idealized
+                centerline geometry. Account for obstruction
+                width, conduit diameter, bend radius and
+                bender reference marks.
+            </p>
+
+            <a class="tool-link" href="saddle.html">
+                OPEN THREE-POINT SADDLE →
+            </a>
+
+        </div>
+
+    </details>
+
+    <!-- FOUR POINT SECTION -->
+
+    <details class="reference">
+
+        <summary>04 — Four-Point Saddles</summary>
+
+        <div class="content">
+
+            <p>
+                A four-point saddle consists of two
+                opposing offsets separated by a flat
+                section above an obstruction.
+            </p>
+
+            <div class="diagram">
+
+                <svg viewBox="0 0 600 250"
+                     role="img"
+                     aria-label="Four-point saddle">
+
+                    <rect x="240" y="130"
+                          width="120" height="70"
+                          fill="#594475"/>
+
+                    <polyline
+                        points="30,200 120,200 220,70
+                                380,70 480,200 570,200"
+                        fill="none"
+                        stroke="#A3E635"
+                        stroke-width="12"
+                        stroke-linejoin="round"
+                        stroke-linecap="round"/>
+
+                    <g fill="white" font-size="16"
+                       text-anchor="middle">
+
+                        <text x="120" y="230">Bend 1</text>
+                        <text x="220" y="45">Bend 2</text>
+                        <text x="380" y="45">Bend 3</text>
+                        <text x="480" y="230">Bend 4</text>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+            <p>Offset Spacing = Rise × Multiplier</p>
+
+            <p>
+                Flat Top = Obstruction Width
+                + Horizontal Clearance on Both Sides
+            </p>
+
+            <p>
+                Theoretical Total Shrink =
+                2 × Rise × tan(Bend Angle / 2)
+            </p>
+
+            <a class="tool-link" href="fourpoint.html">
+                OPEN FOUR-POINT SADDLE →
+            </a>
+
+        </div>
+
+    </details>
+
+    <!-- BENDER SYMBOLS -->
+
+    <details class="reference">
+
+        <summary>05 — Bender Symbols &amp; Markings</summary>
+
+        <div class="content">
+
+            <div class="term">
+
+                <h3>→ Arrow</h3>
+
+                <p>
+                    Commonly used to align conduit marks
+                    when making stub-ups and offsets.
+                </p>
+
+            </div>
+
+            <div class="term">
+
+                <h3>★ Star</h3>
+
+                <p>
+                    Commonly identifies the back-of-90
+                    reference point.
+                </p>
+
+            </div>
+
+            <div class="term">
+
+                <h3>◇ Saddle Notch</h3>
+
+                <p>
+                    On many hand benders, this identifies
+                    a reference point for the center bend
+                    of a three-point saddle.
+                </p>
+
+            </div>
+
+            <div class="term">
+
+                <h3>° Degree Markings</h3>
+
+                <p>
+                    Indicate bend angles such as
+                    10°, 22.5°, 30°, 45°, 60° and 90°.
+                </p>
+
+            </div>
+
+            <p class="note">
+                Symbols and their exact uses vary by
+                manufacturer and bender model. These
+                descriptions are general references.
+            </p>
+
+        </div>
+
+    </details>
+
+    <!-- TERMINOLOGY -->
+
+    <details class="reference">
+
+        <summary>06 — Conduit Bending Terminology</summary>
+
+        <div class="content">
+
+            <div class="term">
+                <strong>Take-Up / Deduct</strong>
+                <p>
+                    The amount subtracted from a desired
+                    stub height when locating the bend mark
+                    using the specified bender reference.
+                </p>
+            </div>
+
+            <div class="term">
+                <strong>Shrink</strong>
+                <p>
+                    The reduction in projected straight-line
+                    length caused by making an offset or saddle.
+                </p>
+            </div>
+
+            <div class="term">
+                <strong>Gain</strong>
+                <p>
+                    The difference between the length of
+                    a curved bend and the corresponding
+                    theoretical sharp-corner path.
+                </p>
+            </div>
+
+            <div class="term">
+                <strong>Offset</strong>
+                <p>
+                    Two opposing bends that move conduit
+                    to a parallel position.
+                </p>
+            </div>
+
+            <div class="term">
+                <strong>Kick</strong>
+                <p>
+                    A single bend used to change the
+                    direction or elevation of conduit.
+                </p>
+            </div>
+
+            <div class="term">
+                <strong>Dogleg</strong>
+                <p>
+                    An unintended misalignment caused
+                    by bends that are not in the
+                    intended plane.
+                </p>
+            </div>
+
+            <div class="term">
+                <strong>Springback</strong>
+                <p>
+                    The tendency of conduit to partially
+                    return toward its original shape
+                    after bending pressure is released.
+                </p>
+            </div>
+
+            <div class="term">
+                <strong>Developed Length</strong>
+                <p>
+                    The length measured along the
+                    centerline of the conduit path,
+                    including its bends.
+                </p>
+            </div>
+
+            <div class="term">
+                <strong>Centerline Radius</strong>
+                <p>
+                    The radius measured from the center
+                    of a bend to the centerline
+                    of the conduit.
+                </p>
+            </div>
+
+            <div class="term">
+                <strong>Rolling Offset</strong>
+                <p>
+                    An offset that changes both the
+                    horizontal and vertical position
+                    of a conduit run.
+                </p>
+            </div>
+
+            <a class="tool-link" href="rolling.html">
+                OPEN ROLLING OFFSET →
+            </a>
+
+        </div>
+
+    </details>
+
+    <p id="noResults">
+        No matching reference information found.
+    </p>
+
+    <p class="note">
+        CURRENT provides educational trade references.
+        Verify measurements against manufacturer instructions,
+        actual installation conditions and applicable codes.
+        All diagrams are illustrative and not to scale.
+    </p>
+
+</main>
+
+<footer>
+    CURRENT &mdash; THE ELECTRICAL TRADE
+</footer>
+
+<script>
+
+    function searchGuide() {
+
+        const query = document
+            .getElementById("search")
+            .value
+            .toLowerCase()
+            .trim();
+
+        const sections =
+            document.querySelectorAll(".reference");
+
+        let matches = 0;
+
+        sections.forEach(section => {
+
+            const text =
+                section.textContent.toLowerCase();
+
+            if (text.includes(query)) {
+
+                section.style.display = "";
+
+                if (query !== "") {
+                    section.open = true;
+                }
+
+                matches++;
+
+            } else {
+
+                section.style.display = "none";
+
+            }
+
+        });
+
+        document.getElementById("noResults")
+            .style.display =
+                matches === 0 ? "block" : "none";
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CURRENT | Conduit Fill Calculator</title>
+
+   <style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+    }
+
+    header {
+        padding: 30px 8%;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 5px;
+    }
+
+    .theme-toggle {
+        flex-shrink: 0;
+    }
+
+    main {
+        max-width: 950px;
+        margin: auto;
+        padding: 60px 25px;
+    }
+
+    .label {
+        color: var(--accent);
+        letter-spacing: 4px;
+        font-size: 14px;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(36px, 6vw, 65px);
+    }
+
+    p {
+        line-height: 1.7;
+    }
+
+    .calculator {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 35px;
+    }
+
+    label {
+        display: block;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 16px;
+        background: var(--input-background);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    .calculator button {
+        padding: 16px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .calculator .calculate {
+        width: 100%;
+        margin-top: 25px;
+        background: var(--accent);
+        color: var(--button-text);
+    }
+
+    .calculate:hover {
+        filter: brightness(1.12);
+    }
+
+    .calculator .add {
+        width: 100%;
+        margin-top: 15px;
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+    }
+
+    .calculator .remove {
+        background: #451a25;
+        color: #fca5a5;
+        width: 100%;
+    }
+
+    body.light-mode .calculator .remove {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .wire-row {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+        gap: 12px;
+        align-items: end;
+        background: var(--surface-secondary);
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-top: 15px;
+    }
+
+    .wire-row label {
+        margin-top: 0;
+    }
+
+    .results {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .result {
+        background: var(--surface-secondary);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 25px 15px;
+        text-align: center;
+    }
+
+    .result small {
+        color: var(--text-muted);
+        font-size: 12px;
+    }
+
+    .result strong {
+        display: block;
+        color: var(--accent);
+        font-size: 25px;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .diagram {
+        background: #101014;
+        color: #f5f3eb;
+        border-radius: 10px;
+        padding: 25px;
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    svg {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+
+    .meter {
+        position: relative;
+        height: 25px;
+        background: #333;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-top: 20px;
+    }
+
+    #meterFill {
+        height: 100%;
+        width: 0%;
+        background: #A3E635;
+        transition: width 0.4s;
+    }
+
+    #limitMarker {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 3px;
+        background: white;
+        display: none;
+    }
+
+    #status {
+        font-weight: bold;
+    }
+
+    .note {
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    .diagram .note {
+        color: #c4b5fd;
+    }
+
+    #error {
+        color: #fca5a5;
+    }
+
+    body.light-mode #error {
+        color: #B91C1C;
+    }
+
+    footer {
+        padding: 30px 8%;
+        color: var(--accent);
+        letter-spacing: 3px;
+    }
+
+    @media (max-width: 500px) {
+        .calculator {
+            padding: 18px;
+        }
+    }
+
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">CURRENT</a>
+    <button
+    id="themeToggle"
+    class="theme-toggle"
+    type="button"
+    onclick="toggleTheme()"
+    aria-label="Switch to light mode"
+    title="Switch theme">
+
+    &#9728;
+
+</button>
+</header>
+
+<main>
+
+    <div class="label">
+        THE ELECTRICIAN'S TOOLBOX
+    </div>
+
+    <h1>Conduit Fill Calculator</h1>
+
+    <p>
+        Estimate conductor occupancy inside a raceway.
+        Calculate fill percentage and compare it against
+        standard conduit fill limits.
+    </p>
+
+    <div class="calculator">
+
+        <label for="conduitType">Conduit Type</label>
+
+        <select id="conduitType">
+            <option value="EMT">EMT</option>
+            <option value="IMC">IMC</option>
+            <option value="RMC">RMC</option>
+            <option value="PVC40">PVC Schedule 40</option>
+            <option value="PVC80">PVC Schedule 80</option>
+        </select>
+
+        <label for="conduitSize">Conduit Trade Size</label>
+
+        <select id="conduitSize">
+            <option value="0.5">1/2 Inch</option>
+            <option value="0.75" selected>3/4 Inch</option>
+            <option value="1">1 Inch</option>
+            <option value="1.25">1-1/4 Inch</option>
+            <option value="1.5">1-1/2 Inch</option>
+            <option value="2">2 Inch</option>
+            <option value="2.5">2-1/2 Inch</option>
+            <option value="3">3 Inch</option>
+            <option value="3.5">3-1/2 Inch</option>
+            <option value="4">4 Inch</option>
+        </select>
+
+        <label for="installation">Installation Type</label>
+
+        <select id="installation">
+            <option value="standard">
+                Standard Raceway
+            </option>
+
+            <option value="nipple">
+                Qualifying Nipple (24 Inches or Less)
+            </option>
+        </select>
+
+        <h2>Conductor Groups</h2>
+
+        <p class="note">
+            Insulation type: THHN / THWN-2.
+            Include all applicable conductors, including
+            equipment grounding conductors.
+        </p>
+
+        <div id="wireGroups"></div>
+
+        <button class="add" onclick="addWire()">
+            + ADD CONDUCTOR GROUP
+        </button>
+
+        <button class="calculate" onclick="calculateFill()">
+            CALCULATE CONDUIT FILL
+        </button>
+
+        <p id="error" role="alert"></p>
+
+        <div class="results" aria-live="polite">
+
+            <div class="result">
+                <small>TOTAL CONDUIT AREA</small>
+                <strong id="totalArea">--</strong>
+            </div>
+
+            <div class="result">
+                <small>OCCUPIED AREA</small>
+                <strong id="occupiedArea">--</strong>
+            </div>
+
+            <div class="result">
+                <small>ACTUAL FILL</small>
+                <strong id="actualFill">--</strong>
+            </div>
+
+            <div class="result">
+                <small>FILL LIMIT</small>
+                <strong id="fillLimit">--</strong>
+            </div>
+
+            <div class="result">
+                <small>REMAINING ALLOWABLE AREA</small>
+                <strong id="remainingArea">--</strong>
+            </div>
+
+            <div class="result">
+                <small>TOTAL CONDUCTORS</small>
+                <strong id="wireCount">--</strong>
+            </div>
+
+        </div>
+
+        <div class="diagram">
+
+            <h2>Conduit Cross-Section</h2>
+
+            <svg viewBox="0 0 400 400"
+                 role="img"
+                 aria-label="Illustrative conduit fill area">
+
+                <circle cx="200" cy="200" r="170"
+                        fill="#594475"
+                        stroke="#c4b5fd"
+                        stroke-width="5"/>
+
+                <circle cx="200" cy="200" r="150"
+                        fill="#101014"/>
+
+                <circle id="fillCircle"
+                        cx="200" cy="200" r="0"
+                        fill="#A3E635"
+                        opacity="0.85"/>
+
+                <circle id="limitCircle"
+                        cx="200" cy="200" r="0"
+                        fill="none"
+                        stroke="white"
+                        stroke-width="3"
+                        stroke-dasharray="8,6"/>
+
+                <text id="diagramPercent"
+                      x="200" y="195"
+                      fill="white"
+                      stroke="#101014"
+                      stroke-width="1"
+                      font-size="34"
+                      font-weight="bold"
+                      text-anchor="middle">
+                    --%
+                </text>
+
+                <text x="200" y="225"
+                      fill="white"
+                      stroke="#101014"
+                      stroke-width="0.5"
+                      font-size="16"
+                      text-anchor="middle">
+                    OCCUPIED AREA
+                </text>
+
+            </svg>
+
+            <div class="meter">
+                <div id="meterFill"></div>
+                <div id="limitMarker"></div>
+            </div>
+
+            <p id="status">
+                Enter conductor information to begin.
+            </p>
+
+            <p class="note">
+                The dashed circle and white meter marker
+                represent the selected fill limit.
+                The diagram represents occupied area,
+                not actual conductor arrangement.
+            </p>
+
+        </div>
+
+        <p class="note">
+            Standard raceway fill limits:
+            1 conductor = 53%;
+            2 conductors = 31%;
+            3 or more conductors = 40%.
+            Qualifying nipples may use a 60% limit.
+        </p>
+
+    </div>
+
+    <p class="note">
+        EDUCATIONAL ESTIMATE ONLY:
+        This prototype uses nominal reference dimensions
+        and approximate conductor areas. Verify all values
+        against the applicable NEC edition, Chapter 9,
+        Tables 1, 4 and 5 before installation.
+        Fill calculations do not determine ampacity,
+        conductor derating, pulling feasibility or
+        overall code compliance.
+    </p>
+
+</main>
+
+<footer>
+    CURRENT &mdash; THE ELECTRICAL TRADE
+</footer>
+
+<script>
+
+    const conduitAreas = {
+
+        EMT: {
+            "0.5": 0.304,
+            "0.75": 0.533,
+            "1": 0.864,
+            "1.25": 1.496,
+            "1.5": 2.036,
+            "2": 3.356,
+            "2.5": 5.858,
+            "3": 8.846,
+            "3.5": 11.545,
+            "4": 14.753
+        },
+
+        IMC: {
+            "0.5": 0.342,
+            "0.75": 0.586,
+            "1": 0.959,
+            "1.25": 1.647,
+            "1.5": 2.225,
+            "2": 3.630,
+            "2.5": 5.135,
+            "3": 7.922,
+            "3.5": 10.584,
+            "4": 13.631
+        },
+
+        RMC: {
+            "0.5": 0.314,
+            "0.75": 0.549,
+            "1": 0.887,
+            "1.25": 1.526,
+            "1.5": 2.071,
+            "2": 3.408,
+            "2.5": 4.866,
+            "3": 7.499,
+            "3.5": 10.010,
+            "4": 12.882
+        },
+
+        PVC40: {
+            "0.5": 0.285,
+            "0.75": 0.508,
+            "1": 0.832,
+            "1.25": 1.453,
+            "1.5": 1.986,
+            "2": 3.291,
+            "2.5": 4.695,
+            "3": 7.268,
+            "3.5": 9.737,
+            "4": 12.554
+        },
+
+        PVC80: {
+            "0.5": 0.217,
+            "0.75": 0.409,
+            "1": 0.688,
+            "1.25": 1.237,
+            "1.5": 1.711,
+            "2": 2.874,
+            "2.5": 4.119,
+            "3": 6.442,
+            "3.5": 8.688,
+            "4": 11.258
+        }
+
+    };
+
+    const wireAreas = {
+
+        "14 AWG": 0.0097,
+        "12 AWG": 0.0133,
+        "10 AWG": 0.0211,
+        "8 AWG": 0.0366,
+        "6 AWG": 0.0507,
+        "4 AWG": 0.0824,
+        "3 AWG": 0.0973,
+        "2 AWG": 0.1158,
+        "1 AWG": 0.1562,
+        "1/0 AWG": 0.1855,
+        "2/0 AWG": 0.2223,
+        "3/0 AWG": 0.2679,
+        "4/0 AWG": 0.3237,
+        "250 kcmil": 0.3970,
+        "300 kcmil": 0.4608,
+        "350 kcmil": 0.5242,
+        "400 kcmil": 0.5863,
+        "500 kcmil": 0.7073
+
+    };
+
+    function addWire() {
+
+        const container =
+            document.getElementById("wireGroups");
+
+        const row = document.createElement("div");
+
+        row.className = "wire-row";
+
+        let options = "";
+
+        for (const size of Object.keys(wireAreas)) {
+
+            options += `
+                <option value="${size}"
+                    ${size === "12 AWG" ? "selected" : ""}>
+                    ${size}
+                </option>
+            `;
+
+        }
+
+        row.innerHTML = `
+
+            <label>
+                Wire Size
+                <select class="wireSize">
+                    ${options}
+                </select>
+            </label>
+
+            <label>
+                Quantity
+                <input type="number"
+                       class="quantity"
+                       value="3"
+                       min="1"
+                       max="10000"
+                       step="1">
+            </label>
+
+            <button class="remove"
+                    onclick="removeWire(this)">
+                REMOVE
+            </button>
+
+        `;
+
+        container.appendChild(row);
+
+        resetResults();
+
+    }
+
+    function removeWire(button) {
+
+        const rows =
+            document.querySelectorAll(".wire-row");
+
+        if (rows.length <= 1) {
+
+            document.getElementById("error").textContent =
+                "At least one conductor group is required.";
+
+            return;
+        }
+
+        button.closest(".wire-row").remove();
+
+        resetResults();
+
+    }
+
+    function resetResults() {
+
+        [
+            "totalArea",
+            "occupiedArea",
+            "actualFill",
+            "fillLimit",
+            "remainingArea",
+            "wireCount"
+        ].forEach(id => {
+
+            document.getElementById(id).textContent = "--";
+
+        });
+
+        document.getElementById("fillCircle")
+            .setAttribute("r", 0);
+
+        document.getElementById("limitCircle")
+            .setAttribute("r", 0);
+
+        document.getElementById("diagramPercent")
+            .textContent = "--%";
+
+        document.getElementById("meterFill")
+            .style.width = "0%";
+
+        document.getElementById("limitMarker")
+            .style.display = "none";
+
+        const status = document.getElementById("status");
+
+        status.textContent = "Calculate to update results.";
+        status.style.color = "#f5f3eb";
+
+        document.getElementById("error").textContent = "";
+
+    }
+
+    function calculateFill() {
+
+        resetResults();
+
+        const type =
+            document.getElementById("conduitType").value;
+
+        const size =
+            document.getElementById("conduitSize").value;
+
+        const installation =
+            document.getElementById("installation").value;
+
+        const totalArea = conduitAreas[type][size];
+
+        const rows =
+            document.querySelectorAll(".wire-row");
+
+        let occupiedArea = 0;
+        let totalConductors = 0;
+
+        for (const row of rows) {
+
+            const wireSize =
+                row.querySelector(".wireSize").value;
+
+            const quantity =
+                row.querySelector(".quantity").valueAsNumber;
+
+            if (
+                !Number.isInteger(quantity) ||
+                quantity < 1 ||
+                quantity > 10000
+            ) {
+
+                document.getElementById("error").textContent =
+                    "Enter a valid whole-number conductor quantity.";
+
+                return;
+            }
+
+            occupiedArea += wireAreas[wireSize] * quantity;
+
+            totalConductors += quantity;
+
+        }
+
+        let limit;
+
+        if (installation === "nipple") {
+
+            limit = 60;
+
+        } else if (totalConductors === 1) {
+
+            limit = 53;
+
+        } else if (totalConductors === 2) {
+
+            limit = 31;
+
+        } else {
+
+            limit = 40;
+
+        }
+
+        const actualFill =
+            occupiedArea / totalArea * 100;
+
+        const allowableArea =
+            totalArea * limit / 100;
+
+        const remainingArea =
+            allowableArea - occupiedArea;
+
+        const withinLimit =
+            occupiedArea <= allowableArea + 0.000000001;
+
+        document.getElementById("totalArea").textContent =
+            totalArea.toFixed(4) + " in²";
+
+        document.getElementById("occupiedArea").textContent =
+            occupiedArea.toFixed(4) + " in²";
+
+        document.getElementById("actualFill").textContent =
+            actualFill.toFixed(2) + "%";
+
+        document.getElementById("fillLimit").textContent =
+            limit + "%";
+
+        document.getElementById("remainingArea").textContent =
+            remainingArea.toFixed(4) + " in²";
+
+        document.getElementById("wireCount").textContent =
+            totalConductors;
+
+        const color =
+            withinLimit ? "#A3E635" : "#ef4444";
+
+        const fillRadius =
+            150 * Math.sqrt(Math.min(actualFill / 100, 1));
+
+        const limitRadius =
+            150 * Math.sqrt(limit / 100);
+
+        const fillCircle =
+            document.getElementById("fillCircle");
+
+        fillCircle.setAttribute("r", fillRadius);
+        fillCircle.setAttribute("fill", color);
+
+        document.getElementById("limitCircle")
+            .setAttribute("r", limitRadius);
+
+        document.getElementById("diagramPercent")
+            .textContent = actualFill.toFixed(1) + "%";
+
+        const meter =
+            document.getElementById("meterFill");
+
+        meter.style.width =
+            Math.min(actualFill, 100) + "%";
+
+        meter.style.background = color;
+
+        const marker =
+            document.getElementById("limitMarker");
+
+        marker.style.display = "block";
+        marker.style.left = limit + "%";
+
+        const status =
+            document.getElementById("status");
+
+        status.style.color = color;
+
+        status.textContent = withinLimit
+            ? "WITHIN SELECTED FILL LIMIT"
+            : "EXCEEDS SELECTED FILL LIMIT";
+
+        document.getElementById("actualFill")
+            .style.color = color;
+
+        document.getElementById("remainingArea")
+            .style.color = color;
+
+    }
+
+    document.querySelector(".calculator")
+        .addEventListener("input", resetResults);
+
+    document.querySelector(".calculator")
+        .addEventListener("change", resetResults);
+
+    addWire();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CURRENT | The Electrical Trade</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #101014;
+            color: #F4F1EA;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 30px 6%;
+            background: #101014;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: #A3E635;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #F4F1EA;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav a:hover {
+            color: #A3E635;
+        }
+
+        .hero {
+            min-height: 85vh;
+            padding: 100px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: radial-gradient(
+                ellipse at right,
+                #45236B,
+                #24143D 45%,
+                #101014 90%
+            );
+        }
+
+        .label {
+            color: #A3E635;
+            font-size: 14px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(55px, 8vw, 120px);
+            line-height: 1;
+            margin: 30px 0;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(40px, 5vw, 75px);
+            margin: 25px 0;
+        }
+
+        em {
+            color: #A3E635;
+            font-weight: normal;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .button {
+            display: inline-block;
+            align-self: flex-start;
+            background: #A3E635;
+            color: #101014;
+            padding: 20px 35px;
+            margin-top: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .button:hover {
+            background: white;
+        }
+
+        .section {
+            padding: 110px 8%;
+        }
+
+        .purple {
+            background: #24143D;
+        }
+
+        .green {
+            background: #A3E635;
+            color: #101014;
+        }
+
+        .green .label {
+            color: #24143D;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(220px, 1fr)
+            );
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .card {
+            border: 1px solid #665080;
+            padding: 35px;
+            background: #19131F;
+        }
+
+        .card h3 {
+            color: #A3E635;
+            font-size: 25px;
+        }
+
+        .card p {
+            font-size: 17px;
+        }
+
+        footer {
+            padding: 40px 8%;
+            background: #101014;
+            color: #A3E635;
+            letter-spacing: 3px;
+        }
+    .hero {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(10, 5, 20, 0.85),
+            rgba(10, 5, 20, 0.15)
+        ),
+        url("images/hero.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}.hero h1 {
+    font-size: clamp(42px, 6.5vw, 95px);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+html {
+    scroll-padding-top: 120px;
+}
+
+.green {
+    background: #1C1429;
+    color: #F4F1EA;
+    border-top: 3px solid #A3E635;
+}
+
+.green .label {
+    color: #A3E635;
+}
+    /* TOOLBOX CATEGORY FILTERS */
+
+.toolbox-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    background: #24153d;
+    color: #f5f3eb;
+    border: 1px solid #594475;
+    padding: 13px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: #A3E635;
+    color: #A3E635;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: #A3E635;
+    color: #101014;
+    border-color: #A3E635;
+}
+
+.filter-btn:focus-visible {
+    outline: 2px solid #A3E635;
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .toolbox-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+}/* TOOLBOX SEARCH BAR */
+
+.toolbox-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+#toolSearch {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    background: #24153d;
+    color: #f5f3eb;
+    border: 1px solid #594475;
+    border-radius: 8px;
+    padding: 18px 22px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+#toolSearch::placeholder {
+    color: #a99bbd;
+}
+
+#toolSearch:focus {
+    border-color: #A3E635;
+    box-shadow: 0 0 12px rgba(163, 230, 53, 0.15);
+}
+
+#toolCount {
+    color: #A3E635;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .toolbox-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #toolCount {
+        text-align: left;
+    }
+}
+/* TOOLBOX NO-RESULTS MESSAGE */
+
+#noToolResults {
+    text-align: center;
+    padding: 60px 25px;
+    background: #1C1429;
+    border: 1px dashed #594475;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+#noToolResults h3 {
+    color: #A3E635;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#noToolResults p {
+    color: #a99bbd;
+    margin-bottom: 25px;
+}
+
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}/* TOOLBOX FAVORITE STARS */
+
+.tool-card {
+    position: relative;
+}
+
+.tool-card h3 {
+    padding-right: 35px;
+}
+
+.favorite-star {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1C1429;
+    border: 1px solid #594475;
+    border-radius: 8px;
+    color: #a99bbd;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.favorite-star:hover {
+    color: #A3E635;
+    border-color: #A3E635;
+    transform: scale(1.1);
+}
+
+.favorite-star.saved {
+    color: #A3E635;
+    border-color: #A3E635;
+    background: rgba(163, 230, 53, 0.12);
+}
+
+.favorite-star:focus-visible {
+    outline: 2px solid #A3E635;
+    outline-offset: 3px;
+}/* DARK AND LIGHT MODE TOGGLE */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: #24153d;
+    color: #A3E635;
+    border: 1px solid #594475;
+    border-radius: 8px;
+    font-size: 24px;
+    cursor: pointer;
+    margin-left: 15px;
+    transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: #A3E635;
+    color: #101014;
+    border-color: #A3E635;
+    transform: scale(1.08);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #A3E635;
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+        font-size: 20px;
+        margin-left: 5px;
+    }
+}/* LIGHT MODE COLOR PALETTE */
+
+body.light-mode {
+    background: #F4F3EF;
+    color: #202020;
+}
+
+body.light-mode header {
+    background: #FFFFFF;
+    border-bottom: 1px solid #D1D5DB;
+}
+
+body.light-mode .logo {
+    color: #3F6212;
+}
+
+body.light-mode nav a {
+    color: #202020;
+}
+
+body.light-mode nav a:hover {
+    color: #3F6212;
+}
+
+body.light-mode section:not(.hero) {
+    background: #F4F3EF;
+    color: #202020;
+}
+
+body.light-mode .green {
+    background: #E5EAD9;
+    color: #202020;
+    border-top-color: #3F6212;
+}
+
+body.light-mode .label {
+    color: #3F6212;
+}
+
+/* TOOLBOX CARDS */
+
+body.light-mode .tool-card {
+    background: #FFFFFF !important;
+    color: #202020 !important;
+    border-color: #CBD5C0 !important;
+}
+
+body.light-mode .tool-card h3,
+body.light-mode .tool-card span {
+    color: #3F6212 !important;
+}
+
+/* SEARCH BAR */
+
+body.light-mode #toolSearch {
+    background: #FFFFFF;
+    color: #202020;
+    border-color: #B5BDAA;
+}
+
+body.light-mode #toolSearch::placeholder {
+    color: #626262;
+}
+
+body.light-mode #toolSearch:focus {
+    border-color: #3F6212;
+}
+
+body.light-mode #toolCount {
+    color: #3F6212;
+}
+
+/* CATEGORY BUTTONS */
+
+body.light-mode .filter-btn {
+    background: #FFFFFF;
+    color: #202020;
+    border-color: #B5BDAA;
+}
+
+body.light-mode .filter-btn:hover {
+    border-color: #3F6212;
+    color: #3F6212;
+}
+
+body.light-mode .filter-btn.active {
+    background: #3F6212;
+    color: #FFFFFF;
+    border-color: #3F6212;
+}
+
+/* FAVORITE STARS */
+
+body.light-mode .favorite-star {
+    background: #F4F3EF;
+    color: #626262;
+    border-color: #B5BDAA;
+}
+
+body.light-mode .favorite-star.saved {
+    background: #E5EAD9;
+    color: #3F6212;
+    border-color: #3F6212;
+}
+
+/* NO RESULTS MESSAGE */
+
+body.light-mode #noToolResults {
+    background: #FFFFFF;
+    border-color: #B5BDAA;
+}
+
+body.light-mode #noToolResults h3 {
+    color: #3F6212;
+}
+
+body.light-mode #noToolResults p {
+    color: #626262;
+}
+
+/* THEME TOGGLE */
+
+body.light-mode .theme-toggle {
+    background: #E5EAD9;
+    color: #3F6212;
+    border-color: #B5BDAA;
+}
+
+/* FOOTER */
+
+body.light-mode footer {
+    background: #E5EAD9;
+    color: #3F6212;
+}
+/* LIGHT MODE CONTRAST FIXES */
+
+body.light-mode .card {
+    background: #FFFFFF;
+    color: #202020;
+    border: 1px solid #CBD5C0;
+}
+
+body.light-mode .card h3 {
+    color: #3F6212;
+}
+
+body.light-mode .card p {
+    color: #404040;
+}
+
+body.light-mode section:not(.hero) h2 em {
+    color: #3F6212;
+}
+/* Preserve hero text contrast in light mode */
+
+body.light-mode .hero {
+    color: #F4F1EA;
+}
+
+body.light-mode .hero h1 {
+    color: #F4F1EA;
+}
+
+body.light-mode .hero p {
+    color: #F4F1EA;
+}
+
+body.light-mode .hero .label,
+body.light-mode .hero h1 em {
+    color: #A3E635;
+}
+/* MOBILE NAVIGATION */
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: #A3E635;
+    border: 1px solid #594475;
+    border-radius: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+body.light-mode .menu-toggle {
+    color: #3F6212;
+    border-color: #cccccc;
+}
+
+@media (max-width: 768px) {
+
+    header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 16px 5%;
+        gap: 12px;
+    }
+
+    header .logo {
+        font-size: 24px;
+        letter-spacing: 4px;
+    }
+
+    .header-controls {
+        margin-left: auto;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    #mainNav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        order: 3;
+    }
+
+    #mainNav.open {
+        display: flex;
+    }
+
+    #mainNav a {
+        display: block;
+        padding: 16px 0;
+        margin: 0;
+        border-bottom: 1px solid #594475;
+        font-size: 16px;
+    }
+
+    body.light-mode #mainNav a {
+        border-color: #dddddd;
+    }
+
+}
+/* MOBILE TOOLBOX OPTIMIZATION */
+
+@media (max-width: 768px) {
+
+    #toolSearch {
+        width: 100%;
+        min-height: 52px;
+        font-size: 16px;
+    }
+
+    #toolCount {
+        font-size: 14px;
+    }
+
+    .toolbox-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .toolbox-filters .filter-btn {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 8px;
+        font-size: 14px;
+    }
+
+    .favorite-star {
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 24px;
+    }
+
+    .header-controls .theme-toggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+}
+@media (max-width: 768px) {
+    .hero {
+        background-position: 85% center;
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(10, 5, 20, 0.85),
+                rgba(10, 5, 20, 0.40)
+            ),
+            url("images/hero.png");
+    }
+}
+</style>
+<!-- Progressive Web App -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101014">
+
+<!-- Application Icons -->
+<link rel="icon" type="image/png" href="images/icon-192.png">
+<link rel="apple-touch-icon" href="images/icon-192.png">
+
+<!-- Apple Mobile Web App -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="CURRENT">
+</head>
+
+<body>
+
+    <header>
+
+    <div class="logo">CURRENT</div>
+
+    <nav id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#trade">The Trade</a>
+        <a href="#knowledge">Knowledge</a>
+        <a href="#toolbox">Toolbox</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="header-controls">
+
+        <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            onclick="toggleTheme()"
+            aria-label="Switch to light mode"
+            title="Switch theme">
+
+            &#9728;
+
+        </button>
+
+        <button
+            id="menuToggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="mainNav"
+            aria-expanded="false">
+
+            &#9776;
+
+        </button>
+
+    </div>
+
+</header>
+
+    <section class="hero" id="home">
+
+        <div class="label">
+            The power behind the modern world
+        </div>
+
+        <h1>
+            Built by hand.<br>
+            <em>Driven by power.</em>
+        </h1>
+
+        <p>
+            Exploring the craft, knowledge, and people
+            behind the electrical trade. From the first
+            bend of conduit to the systems that power
+            our world.
+        </p>
+
+        <a class="button" href="#trade">
+            EXPLORE THE TRADE &#8595;
+        </a>
+
+    </section>
+
+    <section class="section purple" id="trade">
+
+        <div class="label">The foundation</div>
+
+        <h2>
+            More than <em>electricity.</em>
+        </h2>
+
+        <p>
+            Behind every illuminated building, every
+            running machine, and every connected
+            community is the work of skilled tradespeople.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>01 / Residential</h3>
+                <p>Powering the places we call home.</p>
+            </div>
+
+            <div class="card">
+                <h3>02 / Commercial</h3>
+                <p>Building the systems that keep businesses moving.</p>
+            </div>
+
+            <div class="card">
+                <h3>03 / Industrial</h3>
+                <p>Understanding the power behind modern industry.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section" id="knowledge">
+
+        <div class="label">Always learning</div>
+
+        <h2>
+            Master the <em>craft.</em>
+        </h2>
+
+        <p>
+            Tools, materials, electrical theory,
+            conduit bending, and the everyday experiences
+            that shape an electrician.
+        </p>
+
+    </section>
+
+    <section class="section green" id="about">
+
+        <div class="label">Our purpose</div>
+
+        <h2>Keep the world connected.</h2>
+
+        <p>
+            A space dedicated to the electrical trade,
+            the pursuit of knowledge, and the people
+            who build the world around us.
+        </p>
+
+    </section>
+<section id="toolbox" class="section">
+
+    <div class="label">BUILT FOR THE FIELD</div>
+
+    <h2>The Electrician's Toolbox.</h2>
+
+    <p>Practical tools for the people who power the world.</p>
+    <div class="toolbox-search">
+
+    <input
+        type="search"
+        id="toolSearch"
+        placeholder="Search electrical tools..."
+        aria-label="Search electrical tools"
+        oninput="searchTools()"
+    >
+
+    <span id="toolCount">
+        Showing 10 tools
+    </span>
+
+</div>
+<div class="toolbox-filters">
+
+    <button class="filter-btn active"
+            onclick="filterTools('all', this)">
+        All Tools
+    </button>
+<button class="filter-btn"
+        onclick="filterTools('favorites', this)">
+    &#9733; Favorites
+</button>
+    <button class="filter-btn"
+            onclick="filterTools('bending', this)">
+        Conduit Bending
+    </button>
+
+    <button class="filter-btn"
+            onclick="filterTools('electrical', this)">
+        Electrical
+    </button>
+
+    <button class="filter-btn"
+            onclick="filterTools('measurement', this)">
+        Measurement
+    </button>
+
+    <button class="filter-btn"
+            onclick="filterTools('reference', this)">
+        References
+    </button>
+
+</div>
+    <div style="
+        display: grid;
+grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));        gap: 25px;
+        margin-top: 40px;
+    ">
+
+<a href="calculator.html" class="tool-card" data-category="electrical" style="            background: #24153d;
+            border: 1px solid #594475;
+            padding: 35px;
+            border-radius: 10px;
+            color: #f5f3eb;
+            text-decoration: none;
+        ">
+
+            <h3 style="color: #A3E635;">
+                01 — Electrical Calculator
+            </h3>
+
+            <p>
+                Calculate voltage, current,
+                resistance and power.
+            </p>
+
+            <span style="color: #A3E635;">
+                OPEN TOOL →
+            </span>
+
+        </a>
+
+<a href="conduit.html" class="tool-card" data-category="bending" style="            background: #24153d;
+            border: 1px solid #594475;
+            padding: 35px;
+            border-radius: 10px;
+            color: #f5f3eb;
+            text-decoration: none;
+        ">
+
+            <h3 style="color: #A3E635;">
+                02 — Conduit Bending
+            </h3>
+
+            <p>
+                Calculate offsets, multipliers,
+                bend spacing and approximate shrink.
+            </p>
+
+            <span style="color: #A3E635;">
+                OPEN TOOL →
+            </span>
+
+        </a>
+<a href="stub.html" class="tool-card" data-category="bending" style="    background: #24153d;
+    border: 1px solid #594475;
+    padding: 35px;
+    border-radius: 10px;
+    color: #f5f3eb;
+    text-decoration: none;
+">
+
+    <h3 style="color: #A3E635;">
+        03 — 90° Stub-Up
+    </h3>
+
+    <p>
+        Calculate conduit marking distances
+        using stub height and bender take-up.
+    </p>
+
+    <span style="color: #A3E635;">
+        OPEN TOOL →
+    </span>
+
+</a>
+<a href="saddle.html" class="tool-card" data-category="bending" style="    background: #24153d;
+    border: 1px solid #594475;
+    padding: 35px;
+    border-radius: 10px;
+    color: #f5f3eb;
+    text-decoration: none;
+">
+
+    <h3 style="color: #A3E635;">
+        04 — Three-Point Saddle
+    </h3>
+
+    <p>
+        Calculate saddle bend angles,
+        mark spacing and approximate shrink.
+    </p>
+
+    <span style="color: #A3E635;">
+        OPEN TOOL →
+    </span>
+
+</a>
+<a href="fourpoint.html" class="tool-card" data-category="bending" style="    background: #24153d;
+    border: 1px solid #594475;
+    padding: 35px;
+    border-radius: 10px;
+    color: #f5f3eb;
+    text-decoration: none;
+">
+
+    <h3 style="color: #A3E635;">
+        05 &mdash; Four-Point Saddle
+    </h3>
+
+    <p>
+        Calculate four-point saddle offsets,
+        flat top length and approximate shrink.
+    </p>
+
+    <span style="color: #A3E635;">
+        OPEN TOOL &rarr;
+    </span>
+
+</a>
+<a href="rolling.html" class="tool-card" data-category="bending" style="    background: #24153d;
+    border: 1px solid #594475;
+    padding: 35px;
+    border-radius: 10px;
+    color: #f5f3eb;
+    text-decoration: none;
+">
+
+    <h3 style="color: #A3E635;">
+        06 &mdash; Rolling Offset
+    </h3>
+
+    <p>
+        Calculate true offset, roll angle,
+        bend spacing and approximate shrink
+        across two planes.
+    </p>
+
+    <span style="color: #A3E635;">
+        OPEN TOOL &rarr;
+    </span>
+
+</a>
+<a href="voltage.html" class="tool-card" data-category="electrical" style="    background: #24153d;
+    border: 1px solid #594475;
+    padding: 35px;
+    border-radius: 10px;
+    color: #f5f3eb;
+    text-decoration: none;
+">
+
+    <h3 style="color: #A3E635;">
+        07 &mdash; Voltage Drop
+    </h3>
+
+    <p>
+        Calculate estimated voltage loss based on
+        conductor size, material, amperage
+        and circuit distance.
+    </p>
+
+    <span style="color: #A3E635;">
+        OPEN TOOL &rarr;
+    </span>
+
+</a>
+<a href="fraction.html" class="tool-card" data-category="measurement" style="    background: #24153d;
+    border: 1px solid #594475;
+    padding: 35px;
+    border-radius: 10px;
+    color: #f5f3eb;
+    text-decoration: none;
+">
+
+    <h3 style="color: #A3E635;">
+        08 &mdash; Fraction &amp; Tape Measure
+    </h3>
+
+    <p>
+        Calculate fractions, convert decimals
+        and visualize measurements on a tape measure.
+    </p>
+
+    <span style="color: #A3E635;">
+        OPEN TOOL &rarr;
+    </span>
+
+</a>
+<a href="fill.html" class="tool-card" data-category="electrical" style="    background: #24153d;
+    border: 1px solid #594475;
+    padding: 35px;
+    border-radius: 10px;
+    color: #f5f3eb;
+    text-decoration: none;
+">
+
+    <h3 style="color: #A3E635;">
+        09 &mdash; Conduit Fill
+    </h3>
+
+    <p>
+        Calculate conductor occupancy, raceway fill
+        percentages and remaining allowable area.
+    </p>
+
+    <span style="color: #A3E635;">
+        OPEN TOOL &rarr;
+    </span>
+
+</a>
+<a href="reference.html" class="tool-card" data-category="reference" style="    background: #24153d;
+    border: 1px solid #594475;
+    padding: 35px;
+    border-radius: 10px;
+    color: #f5f3eb;
+    text-decoration: none;
+">
+
+    <h3 style="color: #A3E635;">
+        10 &mdash; Bending Reference Guide
+    </h3>
+
+    <p>
+        Explore bending multipliers, shrink,
+        deducts, bender markings and
+        electrical trade terminology.
+    </p>
+
+    <span style="color: #A3E635;">
+        OPEN GUIDE &rarr;
+    </span>
+
+</a>
+    </div><div id="noToolResults" style="display: none;">
+
+    <div class="empty-icon">⚡</div>
+
+    <h3>No matching tools found.</h3>
+
+    <p>
+        Try another keyword or select a different category.
+    </p>
+
+    <button class="filter-btn" onclick="resetTools()">
+        RESET SEARCH
+    </button>
+
+</div>
+
+</section>
+    <footer>
+        CURRENT &mdash; THE ELECTRICAL TRADE
+    </footer>
+<script>
+/* DARK AND LIGHT MODE SYSTEM */
+
+function applyTheme(theme) {
+
+    const isLight = theme === "light";
+
+    document.body.classList.toggle("light-mode", isLight);
+
+    const button = document.getElementById("themeToggle");
+
+    button.textContent = isLight ? "☾" : "☀";
+
+    button.setAttribute(
+        "aria-label",
+        isLight ? "Switch to dark mode" : "Switch to light mode"
+    );
+
+    button.title = isLight
+        ? "Switch to dark mode"
+        : "Switch to light mode";
+
+}
+
+function toggleTheme() {
+
+    const isLight =
+        document.body.classList.contains("light-mode");
+
+    const newTheme = isLight ? "dark" : "light";
+
+    applyTheme(newTheme);
+
+    try {
+        localStorage.setItem("currentTheme", newTheme);
+    } catch (error) {
+        console.warn("Theme preference could not be saved.");
+    }
+
+}
+
+let savedTheme = "dark";
+
+try {
+    savedTheme = localStorage.getItem("currentTheme") || "dark";
+} catch (error) {
+    savedTheme = "dark";
+}
+
+applyTheme(savedTheme);
+    let activeCategory = "all";
+let favorites = [];
+
+try {
+    const saved = JSON.parse(
+        localStorage.getItem("currentFavorites") || "[]"
+    );
+
+    favorites = Array.isArray(saved) ? saved : [];
+} catch (error) {
+    favorites = [];
+}
+
+function createFavoriteStars() {
+
+    const cards = document.querySelectorAll(".tool-card");
+
+    cards.forEach(card => {
+
+        const toolId = card.getAttribute("href");
+
+        const wrapper = document.createElement("div");
+
+        wrapper.style.position = "relative";
+        wrapper.style.display = "flex";
+
+        card.parentNode.insertBefore(wrapper, card);
+        wrapper.appendChild(card);
+
+        card.style.width = "100%";
+
+        const star = document.createElement("button");
+
+        star.type = "button";
+        star.className = "favorite-star";
+
+        function updateStar() {
+
+            const isSaved = favorites.includes(toolId);
+
+            star.textContent = isSaved ? "★" : "☆";
+            star.classList.toggle("saved", isSaved);
+
+            star.setAttribute("aria-pressed", isSaved);
+
+            star.setAttribute(
+                "aria-label",
+                isSaved ? "Remove from favorites" : "Add to favorites"
+            );
+
+        }
+
+        star.addEventListener("click", function() {
+
+            if (favorites.includes(toolId)) {
+
+                favorites = favorites.filter(
+                    item => item !== toolId
+                );
+
+            } else {
+
+                favorites.push(toolId);
+
+            }
+
+            try {
+                localStorage.setItem(
+                    "currentFavorites",
+                    JSON.stringify(favorites)
+                );
+            } catch (error) {
+                console.warn("Favorites could not be saved.");
+            }
+
+            updateStar();
+            searchTools();
+
+        });
+
+        wrapper.appendChild(star);
+
+        updateStar();
+
+    });
+
+}
+    function filterTools(category, button) {
+
+        activeCategory = category;
+
+        const buttons = document.querySelectorAll(".toolbox-filters .filter-btn");
+
+        buttons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        searchTools();
+
+    }
+
+    function searchTools() {
+
+        const query = document
+            .getElementById("toolSearch")
+            .value
+            .toLowerCase()
+            .trim();
+
+        const cards = document.querySelectorAll(".tool-card");
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+
+            const text = card.textContent.toLowerCase();
+
+            const matchesSearch = text.includes(query);
+
+          const matchesCategory =
+    activeCategory === "all" ||
+    (
+        activeCategory === "favorites"
+            ? favorites.includes(card.getAttribute("href"))
+            : card.dataset.category === activeCategory
+    );
+
+            if (matchesSearch && matchesCategory) {
+
+card.parentElement.style.display = "flex";                visibleCount++;
+
+            } else {
+
+card.parentElement.style.display = "none";
+            }
+
+        });
+
+        document.getElementById("toolCount").textContent =
+            "Showing " + visibleCount +
+            (visibleCount === 1 ? " tool" : " tools");
+
+        document.getElementById("noToolResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    }
+
+    function resetTools() {
+
+        document.getElementById("toolSearch").value = "";
+
+        const allButton = document.querySelector(
+            ".toolbox-filters .filter-btn"
+        );
+
+        filterTools("all", allButton);
+
+    }
+
+      createFavoriteStars();
+
+    searchTools();
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+function setMobileMenu(isOpen) {
+    mainNav.classList.toggle("open", isOpen);
+
+    menuToggle.innerHTML = isOpen ? "&#10005;" : "&#9776;";
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+}
+
+menuToggle.addEventListener("click", function () {
+    setMobileMenu(!mainNav.classList.contains("open"));
+});
+
+mainNav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+        setMobileMenu(false);
+    });
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        setMobileMenu(false);
+    }
+});
+</script>
+<!-- Register Service Worker -->
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js")
+                .then(registration => {
+                    console.log("CURRENT Service Worker registered successfully.");
+                })
+                .catch(error => {
+                    console.error("Service Worker registration failed:", error);
+                });
+        });
+    }
+</script>
+</body>
+</html>

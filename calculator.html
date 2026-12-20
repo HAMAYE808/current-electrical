@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CURRENT | Electrical Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+         background: var(--background);
+        color: var(--text);
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        header {
+            padding: 30px 8%;
+           border-bottom: 1px solid var(--border);
+        }
+
+        header a {
+        color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 24px;
+            letter-spacing: 4px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: auto;
+            padding: 60px 25px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(36px, 6vw, 64px);
+        }
+
+       .label {
+    color: var(--accent);
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.calculator {
+    background: var(--surface);
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+label {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+input, select {
+    width: 100%;
+    padding: 16px;
+    background: var(--input-background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+  .calculator button {
+    width: 100%;
+    padding: 20px;
+    margin-top: 25px;
+    background: var(--accent);
+    color: var(--button-text);
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.calculator button:hover {
+    filter: brightness(1.12);
+}
+
+#result {
+    color: var(--accent);
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 30px;
+    overflow-wrap: anywhere;
+}
+
+#formula {
+    color: var(--text-muted);
+    font-size: 22px;
+}
+
+.note {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.theme-toggle {
+    flex-shrink: 0;
+}
+    </style>
+    <link rel="stylesheet" href="theme.css">
+<script src="theme.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">CURRENT</a>
+        <button
+    id="themeToggle"
+    class="theme-toggle"
+    type="button"
+    onclick="toggleTheme()"
+    aria-label="Switch to light mode"
+    title="Switch theme">
+
+    &#9728;
+
+</button>
+    </header>
+
+    <main>
+
+        <div class="label">THE ELECTRICIAN'S TOOLBOX</div>
+
+        <h1>Electrical Calculator</h1>
+
+        <p id="formula">V = I × R</p>
+
+        <div class="calculator">
+
+            <label for="type">What do you want to calculate?</label>
+
+            <select id="type" onchange="updateFields()">
+                <option value="voltage">Voltage (V)</option>
+                <option value="current">Current (A)</option>
+                <option value="resistance">Resistance (Ω)</option>
+                <option value="power">Power (W)</option>
+            </select>
+
+            <label id="label1" for="input1">Current (Amps)</label>
+            <input type="number" id="input1" step="any">
+
+            <label id="label2" for="input2">Resistance (Ohms)</label>
+            <input type="number" id="input2" step="any">
+
+            <button onclick="calculate()">
+                CALCULATE
+            </button>
+
+            <div id="result" aria-live="polite">—</div>
+
+        </div>
+
+        <p class="note">
+            Educational calculator for simple resistive circuits.
+            Not a substitute for electrical safety procedures
+            or professional design.
+        </p>
+
+    </main>
+
+    <script>
+
+        const settings = {
+            voltage: {
+                label1: "Current (Amps)",
+                label2: "Resistance (Ohms)",
+                formula: "V = I × R",
+                unit: "Volts"
+            },
+
+            current: {
+                label1: "Voltage (Volts)",
+                label2: "Resistance (Ohms)",
+                formula: "I = V ÷ R",
+                unit: "Amps"
+            },
+
+            resistance: {
+                label1: "Voltage (Volts)",
+                label2: "Current (Amps)",
+                formula: "R = V ÷ I",
+                unit: "Ohms"
+            },
+
+            power: {
+                label1: "Voltage (Volts)",
+                label2: "Current (Amps)",
+                formula: "P = V × I",
+                unit: "Watts"
+            }
+        };
+
+        function updateFields() {
+
+            let type = document.getElementById("type").value;
+            let selected = settings[type];
+
+            document.getElementById("label1").textContent = selected.label1;
+            document.getElementById("label2").textContent = selected.label2;
+            document.getElementById("formula").textContent = selected.formula;
+
+            document.getElementById("input1").value = "";
+            document.getElementById("input2").value = "";
+            document.getElementById("result").textContent = "—";
+        }
+
+        function calculate() {
+
+            let type = document.getElementById("type").value;
+
+            let a = document.getElementById("input1").valueAsNumber;
+            let b = document.getElementById("input2").valueAsNumber;
+
+            let output = document.getElementById("result");
+
+            if (!Number.isFinite(a) || !Number.isFinite(b)) {
+                output.textContent = "Enter both values.";
+                return;
+            }
+
+            let answer;
+
+            if (type === "voltage" || type === "power") {
+                answer = a * b;
+            } else {
+
+                if (b === 0) {
+                    output.textContent = "Cannot divide by zero.";
+                    return;
+                }
+
+                answer = a / b;
+            }
+
+            if (!Number.isFinite(answer)) {
+                output.textContent = "Result is out of range.";
+                return;
+            }
+
+            output.textContent =
+                answer.toFixed(2) + " " + settings[type].unit;
+        }
+
+    </script>
+
+</body>
+</html>

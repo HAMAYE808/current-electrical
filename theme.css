@@ -1,0 +1,134 @@
+/* ===================================
+   CURRENT — SHARED THEME SYSTEM
+   =================================== */
+
+/* DARK MODE — DEFAULT */
+
+:root {
+    --background: #101014;
+    --surface: #24153d;
+    --surface-secondary: #1C1429;
+    --text: #f5f3eb;
+    --text-muted: #c4b5fd;
+    --accent: #A3E635;
+    --border: #594475;
+    --button-text: #101014;
+    --input-background: #101014;
+}
+
+/* LIGHT MODE */
+
+body.light-mode {
+    --background: #F4F3EF;
+    --surface: #FFFFFF;
+    --surface-secondary: #E5EAD9;
+    --text: #202020;
+    --text-muted: #626262;
+    --accent: #3F6212;
+    --border: #CBD5C0;
+    --button-text: #FFFFFF;
+    --input-background: #FFFFFF;
+}
+
+/* GENERAL PAGE STYLING */
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* THEME TOGGLE BUTTON */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: var(--surface);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--accent);
+    color: var(--button-text);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 600px) {
+
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+        font-size: 20px;
+    }
+
+}
+/* =================================
+   MOBILE CALCULATOR OPTIMIZATION
+   ================================= */
+
+@media (max-width: 768px) {
+
+    main {
+        padding: 35px 16px;
+    }
+
+    .calculator {
+        padding: 20px;
+    }
+
+    .calculator input,
+    .calculator select {
+        min-height: 52px;
+        font-size: 16px;
+    }
+
+    .calculator button {
+        min-height: 48px;
+    }
+
+    .results {
+        gap: 12px;
+    }
+
+    .diagram {
+        padding: 12px;
+    }
+
+    .diagram svg {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .theme-toggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .calculator {
+        padding: 15px;
+    }
+
+    .diagram {
+        padding: 8px;
+    }
+
+}

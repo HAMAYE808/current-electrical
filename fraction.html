@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CURRENT | Fraction Calculator</title>
+
+   <style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+    }
+
+    header {
+        padding: 30px 8%;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 5px;
+    }
+
+    .theme-toggle {
+        flex-shrink: 0;
+    }
+
+    main {
+        max-width: 950px;
+        margin: auto;
+        padding: 60px 25px;
+    }
+
+    .label {
+        color: var(--accent);
+        letter-spacing: 4px;
+        font-size: 14px;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(36px, 6vw, 65px);
+    }
+
+    p {
+        line-height: 1.7;
+    }
+
+    .calculator {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 35px;
+    }
+
+    label {
+        display: block;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 18px;
+        background: var(--input-background);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 18px;
+    }
+
+    .calculator button {
+        width: 100%;
+        padding: 20px;
+        margin-top: 25px;
+        background: var(--accent);
+        color: var(--button-text);
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .calculator button:hover {
+        filter: brightness(1.12);
+    }
+
+    .results {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .result {
+        background: var(--surface-secondary);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 25px 15px;
+        text-align: center;
+    }
+
+    .result small {
+        color: var(--text-muted);
+        font-size: 12px;
+    }
+
+    .result strong {
+        display: block;
+        color: var(--accent);
+        font-size: 28px;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .diagram {
+        background: #101014;
+        color: #f5f3eb;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 30px;
+    }
+
+    svg {
+        width: 100%;
+        height: auto;
+    }
+
+    .note {
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    .diagram .note {
+        color: #c4b5fd;
+    }
+
+    #error {
+        color: #fca5a5;
+    }
+
+    body.light-mode #error {
+        color: #B91C1C;
+    }
+
+    footer {
+        padding: 30px 8%;
+        color: var(--accent);
+        letter-spacing: 3px;
+    }
+
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">CURRENT</a>
+    <button
+    id="themeToggle"
+    class="theme-toggle"
+    type="button"
+    onclick="toggleTheme()"
+    aria-label="Switch to light mode"
+    title="Switch theme">
+
+    &#9728;
+
+</button>
+</header>
+
+<main>
+
+    <div class="label">
+        THE ELECTRICIAN'S TOOLBOX
+    </div>
+
+    <h1>Fraction &amp; Tape Measure Calculator</h1>
+
+    <p>
+        Add, subtract, multiply and divide fractions.
+        Convert decimal measurements into practical
+        tape measure readings.
+    </p>
+
+    <div class="calculator">
+
+        <label for="first">First Value</label>
+
+        <input type="text" id="first"
+               placeholder="Example: 12 5/8">
+
+        <label for="operation">Operation</label>
+
+        <select id="operation" onchange="updateOperation()">
+            <option value="add">Addition (+)</option>
+            <option value="subtract">Subtraction (-)</option>
+            <option value="multiply">Multiplication (×)</option>
+            <option value="divide">Division (÷)</option>
+            <option value="convert">Convert Measurement</option>
+        </select>
+
+        <div id="secondField">
+
+            <label for="second">Second Value</label>
+
+            <input type="text" id="second"
+                   placeholder="Example: 7 3/4">
+
+        </div>
+
+        <label for="precision">Tape Measure Precision</label>
+
+        <select id="precision">
+            <option value="8">Nearest 1/8 Inch</option>
+            <option value="16" selected>Nearest 1/16 Inch</option>
+            <option value="32">Nearest 1/32 Inch</option>
+        </select>
+
+        <button onclick="calculateFraction()">
+            CALCULATE MEASUREMENT
+        </button>
+
+        <p id="error" role="alert"></p>
+
+        <div class="results" aria-live="polite">
+
+            <div class="result">
+                <small>EXACT FRACTION</small>
+                <strong id="exact">--</strong>
+            </div>
+
+            <div class="result">
+                <small>DECIMAL RESULT</small>
+                <strong id="decimal">--</strong>
+            </div>
+
+            <div class="result">
+                <small>ROUNDED TAPE READING</small>
+                <strong id="fraction">--</strong>
+            </div>
+
+        </div>
+
+        <div class="diagram">
+
+            <p id="tapeLabel">
+                TAPE MEASURE PREVIEW
+            </p>
+
+            <svg id="tape"
+                 viewBox="0 0 640 180"
+                 role="img"
+                 aria-label="Tape measure preview">
+
+            </svg>
+
+        </div>
+
+        <p class="note">
+            Accepted formats: 12, 0.625, 5/8,
+            12 5/8 and 12-5/8.
+        </p>
+
+        <p class="note">
+            For multiplication and division, treat the
+            second value as a dimensionless number when
+            calculating a length.
+        </p>
+
+    </div>
+
+    <p class="note">
+        Tape readings are rounded to the selected precision.
+        The diagram represents the fractional portion
+        of the rounded measurement and is not physically
+        scaled to one inch.
+    </p>
+
+</main>
+
+<footer>
+    CURRENT &mdash; THE ELECTRICAL TRADE
+</footer>
+
+<script>
+
+    function gcd(a, b) {
+
+        a = a < 0n ? -a : a;
+        b = b < 0n ? -b : b;
+
+        while (b !== 0n) {
+            const remainder = a % b;
+            a = b;
+            b = remainder;
+        }
+
+        return a || 1n;
+    }
+
+    function simplify(n, d) {
+
+        if (d === 0n) {
+            throw new Error("Cannot divide by zero.");
+        }
+
+        if (d < 0n) {
+            n = -n;
+            d = -d;
+        }
+
+        const divisor = gcd(n, d);
+
+        return {
+            n: n / divisor,
+            d: d / divisor
+        };
+    }
+
+    function parseMeasurement(text) {
+
+        text = text.trim();
+
+        if (text.length > 60) {
+            throw new Error("Measurement is too long.");
+        }
+
+        let match = text.match(
+            /^(-?)(\d+)[\s-]+(\d+)\/(\d+)$/
+        );
+
+        if (match) {
+
+            const sign = match[1] === "-" ? -1n : 1n;
+            const whole = BigInt(match[2]);
+            const numerator = BigInt(match[3]);
+            const denominator = BigInt(match[4]);
+
+            return simplify(
+                sign * (whole * denominator + numerator),
+                denominator
+            );
+        }
+
+        match = text.match(/^(-?\d+)\/(\d+)$/);
+
+        if (match) {
+
+            return simplify(
+                BigInt(match[1]),
+                BigInt(match[2])
+            );
+        }
+
+        if (/^-?(?:\d+\.?\d*|\.\d+)$/.test(text)) {
+
+            const negative = text.startsWith("-");
+
+            text = text.replace("-", "");
+
+            const parts = text.split(".");
+            const whole = parts[0] || "0";
+            const decimal = parts[1] || "";
+
+            const denominator =
+                10n ** BigInt(decimal.length);
+
+            let numerator =
+                BigInt(whole) * denominator +
+                BigInt(decimal || "0");
+
+            if (negative) {
+                numerator = -numerator;
+            }
+
+            return simplify(numerator, denominator);
+        }
+
+        throw new Error(
+            "Enter a valid number, fraction or mixed number."
+        );
+    }
+
+    function formatFraction(value) {
+
+        const sign = value.n < 0n ? "-" : "";
+
+        const numerator =
+            value.n < 0n ? -value.n : value.n;
+
+        const whole = numerator / value.d;
+        const remainder = numerator % value.d;
+
+        if (remainder === 0n) {
+            return sign + whole.toString();
+        }
+
+        if (whole === 0n) {
+            return sign + remainder + "/" + value.d;
+        }
+
+        return sign + whole + " " +
+               remainder + "/" + value.d;
+    }
+
+    function roundMeasurement(value, precision) {
+
+        const p = BigInt(precision);
+
+        const negative = value.n < 0n;
+
+        const numerator =
+            negative ? -value.n : value.n;
+
+        const scaled = numerator * p;
+
+        let rounded = scaled / value.d;
+
+        if ((scaled % value.d) * 2n >= value.d) {
+            rounded++;
+        }
+
+        return simplify(
+            negative ? -rounded : rounded,
+            p
+        );
+    }
+
+    function updateOperation() {
+
+        const operation =
+            document.getElementById("operation").value;
+
+        document.getElementById("secondField").style.display =
+            operation === "convert" ? "none" : "block";
+    }
+
+    function drawTape(value, precision) {
+
+        const tape = document.getElementById("tape");
+
+        const absolute =
+            value.n < 0n ? -value.n : value.n;
+
+        const whole = absolute / value.d;
+
+        const fraction =
+            Number(absolute % value.d) / Number(value.d);
+
+        const start = 40;
+        const width = 560;
+
+        let drawing = `
+            <rect x="20" y="25"
+                  width="600" height="110"
+                  rx="8" fill="#facc15"/>
+        `;
+
+        for (let i = 0; i <= precision; i++) {
+
+            const x = start + (i / precision) * width;
+
+            let height = 20;
+
+            if (i === 0 || i === precision) {
+                height = 85;
+            } else if (i % (precision / 2) === 0) {
+                height = 70;
+            } else if (i % (precision / 4) === 0) {
+                height = 55;
+            } else if (i % (precision / 8) === 0) {
+                height = 40;
+            }
+
+            drawing += `
+                <line x1="${x}" y1="25"
+                      x2="${x}" y2="${25 + height}"
+                      stroke="#101014"
+                      stroke-width="2"/>
+            `;
+        }
+
+        drawing += `
+            <text x="50" y="120"
+                  font-size="20"
+                  font-weight="bold"
+                  fill="#101014">
+                ${whole}
+            </text>
+
+            <text x="590" y="120"
+                  text-anchor="end"
+                  font-size="20"
+                  font-weight="bold"
+                  fill="#101014">
+                ${whole + 1n}
+            </text>
+        `;
+
+        const marker = start + fraction * width;
+
+        drawing += `
+            <line x1="${marker}" y1="15"
+                  x2="${marker}" y2="145"
+                  stroke="#ef4444"
+                  stroke-width="5"/>
+
+            <polygon
+                points="${marker - 9},150
+                        ${marker + 9},150
+                        ${marker},135"
+                fill="#ef4444"/>
+        `;
+
+        tape.innerHTML = drawing;
+
+        document.getElementById("tapeLabel").textContent =
+            "TAPE READING: " + formatFraction(value) + '"';
+
+        tape.setAttribute(
+            "aria-label",
+            "Rounded measurement magnitude: " +
+            formatFraction(simplify(absolute, value.d)) +
+            " inches"
+        );
+    }
+
+    function calculateFraction() {
+
+        const error = document.getElementById("error");
+
+        try {
+
+            const first = parseMeasurement(
+                document.getElementById("first").value
+            );
+
+            const operation =
+                document.getElementById("operation").value;
+
+            const precision =
+                Number(document.getElementById("precision").value);
+
+            let result = first;
+
+            if (operation !== "convert") {
+
+                const second = parseMeasurement(
+                    document.getElementById("second").value
+                );
+
+                switch (operation) {
+
+                    case "add":
+                        result = simplify(
+                            first.n * second.d +
+                            second.n * first.d,
+                            first.d * second.d
+                        );
+                        break;
+
+                    case "subtract":
+                        result = simplify(
+                            first.n * second.d -
+                            second.n * first.d,
+                            first.d * second.d
+                        );
+                        break;
+
+                    case "multiply":
+                        result = simplify(
+                            first.n * second.n,
+                            first.d * second.d
+                        );
+                        break;
+
+                    case "divide":
+                        result = simplify(
+                            first.n * second.d,
+                            first.d * second.n
+                        );
+                        break;
+                }
+            }
+
+            const decimal =
+                Number(result.n) / Number(result.d);
+
+            const rounded =
+                roundMeasurement(result, precision);
+
+            document.getElementById("exact").textContent =
+                formatFraction(result);
+
+            document.getElementById("decimal").textContent =
+                decimal.toFixed(6).replace(/\.?0+$/, "");
+
+            document.getElementById("fraction").textContent =
+                formatFraction(rounded) + '"';
+
+            drawTape(rounded, precision);
+
+            error.textContent = "";
+
+        } catch (problem) {
+
+            error.textContent = problem.message;
+
+            ["exact", "decimal", "fraction"].forEach(id => {
+                document.getElementById(id).textContent = "--";
+            });
+
+            document.getElementById("tape").innerHTML = "";
+
+            document.getElementById("tapeLabel").textContent =
+                "TAPE MEASURE PREVIEW";
+        }
+    }
+
+    drawTape({ n: 0n, d: 1n }, 16);
+
+    document.getElementById("tapeLabel").textContent =
+        "TAPE MEASURE PREVIEW";
+
+</script>
+
+</body>
+</html>

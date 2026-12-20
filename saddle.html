@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CURRENT | Three-Point Saddle</title>
+
+    <style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+    }
+
+    header {
+        padding: 30px 8%;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header a {
+        color: var(--accent);
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 5px;
+        text-decoration: none;
+    }
+
+    .theme-toggle {
+        flex-shrink: 0;
+    }
+
+    main {
+        max-width: 900px;
+        margin: auto;
+        padding: 60px 25px;
+    }
+
+    .label {
+        color: var(--accent);
+        letter-spacing: 4px;
+        font-size: 13px;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(36px, 6vw, 60px);
+    }
+
+    p {
+        line-height: 1.7;
+    }
+
+    .calculator {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 30px;
+    }
+
+    label {
+        display: block;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 16px;
+        background: var(--input-background);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        font-size: 18px;
+    }
+
+    .calculator button {
+        width: 100%;
+        margin-top: 25px;
+        padding: 18px;
+        background: var(--accent);
+        color: var(--button-text);
+        border: none;
+        border-radius: 5px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .calculator button:hover {
+        filter: brightness(1.12);
+    }
+
+    .results {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit, minmax(150px, 1fr)
+        );
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .result-box {
+        background: var(--surface-secondary);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .result-box small {
+        color: var(--text-muted);
+    }
+
+    .result-box strong {
+        display: block;
+        color: var(--accent);
+        font-size: 26px;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .diagram {
+        background: #101014;
+        color: #f5f3eb;
+        padding: 20px;
+        margin-top: 25px;
+        border-radius: 8px;
+    }
+
+    .note {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    .diagram .note {
+        color: #c4b5fd;
+    }
+
+    #error {
+        color: #FCA5A5;
+    }
+
+    body.light-mode #error {
+        color: #B91C1C;
+    }
+
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html#toolbox">CURRENT</a>
+        <button
+    id="themeToggle"
+    class="theme-toggle"
+    type="button"
+    onclick="toggleTheme()"
+    aria-label="Switch to light mode"
+    title="Switch theme">
+
+    &#9728;
+
+</button>
+    </header>
+
+    <main>
+
+        <div class="label">
+            THE ELECTRICIAN'S TOOLBOX
+        </div>
+
+        <h1>Three-Point Saddle Calculator</h1>
+
+        <p>
+            Estimate bending mark spacing and shrink
+            for a three-point conduit saddle.
+        </p>
+
+        <div class="calculator">
+
+            <label for="height">
+                Required Saddle Rise (Inches)
+            </label>
+
+            <input type="number" id="height"
+                   placeholder="Example: 4"
+                   min="0" step="any">
+
+            <label for="angle">
+                Center Bend Angle
+            </label>
+
+            <select id="angle">
+                <option value="30">
+                    30° Center / 15° Outer
+                </option>
+
+                <option value="45" selected>
+                    45° Center / 22.5° Outer
+                </option>
+
+                <option value="60">
+                    60° Center / 30° Outer
+                </option>
+            </select>
+
+            <button onclick="calculateSaddle()">
+                CALCULATE SADDLE
+            </button>
+
+            <p id="error" aria-live="polite"></p>
+
+            <div class="results" aria-live="polite">
+
+                <div class="result-box">
+                    <small>OUTER BEND ANGLE</small>
+                    <strong id="outer">--</strong>
+                </div>
+
+                <div class="result-box">
+                    <small>MARK SPACING</small>
+                    <strong id="spacing">--</strong>
+                </div>
+
+                <div class="result-box">
+                    <small>CENTER MARK SHRINK</small>
+                    <strong id="shrink">--</strong>
+                </div>
+
+            </div>
+
+            <div class="diagram">
+
+                <svg viewBox="0 0 600 300"
+                     width="100%"
+                     role="img"
+                     aria-label="Three-point saddle diagram">
+
+                    <!-- Obstruction -->
+
+                    <rect x="260" y="165"
+                          width="80" height="65"
+                          rx="5"
+                          fill="#594475"/>
+
+                    <!-- Conduit -->
+
+                    <polyline
+                        points="40,230 150,230 300,95
+                                450,230 560,230"
+                        fill="none"
+                        stroke="#A3E635"
+                        stroke-width="10"
+                        stroke-linejoin="round"
+                        stroke-linecap="round"/>
+
+                    <!-- Bend Points -->
+
+                    <circle cx="150" cy="230"
+                            r="7" fill="white"/>
+
+                    <circle cx="300" cy="95"
+                            r="7" fill="white"/>
+
+                    <circle cx="450" cy="230"
+                            r="7" fill="white"/>
+
+                    <!-- Labels -->
+
+                    <text x="300" y="65"
+                          fill="white"
+                          font-size="17"
+                          text-anchor="middle">
+                        Center Bend
+                    </text>
+
+                    <text x="150" y="260"
+                          fill="white"
+                          font-size="15"
+                          text-anchor="middle">
+                        First Bend
+                    </text>
+
+                    <text x="450" y="260"
+                          fill="white"
+                          font-size="15"
+                          text-anchor="middle">
+                        Third Bend
+                    </text>
+
+                    <text x="300" y="200"
+                          fill="white"
+                          font-size="12"
+                          text-anchor="middle">
+                        Obstruction
+                    </text>
+
+                </svg>
+
+            </div>
+
+            <p class="note">
+                Mark spacing is measured from the center
+                mark to each outer mark.
+                Diagram is illustrative and not to scale.
+            </p>
+
+        </div>
+
+        <p class="note">
+            Calculations use idealized bend geometry.
+            Verify actual mark spacing, shrink, clearance,
+            bend radius and alignment marks using your
+            specific conduit bender before bending.
+        </p>
+
+    </main>
+
+    <script>
+
+        function calculateSaddle() {
+
+            const height = Number(
+                document.getElementById("height").value
+            );
+
+            const centerAngle = Number(
+                document.getElementById("angle").value
+            );
+
+            const error =
+                document.getElementById("error");
+
+            if (!Number.isFinite(height) || height <= 0) {
+
+                error.innerText =
+                    "Enter a valid saddle rise.";
+
+                document.getElementById("outer")
+                    .innerText = "--";
+
+                document.getElementById("spacing")
+                    .innerText = "--";
+
+                document.getElementById("shrink")
+                    .innerText = "--";
+
+                return;
+            }
+
+            error.innerText = "";
+
+            const outerAngle = centerAngle / 2;
+
+            const radians =
+                outerAngle * Math.PI / 180;
+
+            const spacing =
+                height / Math.sin(radians);
+
+            const shrink =
+                height * Math.tan(radians / 2);
+
+            document.getElementById("outer")
+                .innerText = outerAngle + "°";
+
+            document.getElementById("spacing")
+                .innerText = spacing.toFixed(2) + '"';
+
+            document.getElementById("shrink")
+                .innerText = shrink.toFixed(2) + '"';
+
+        }
+
+    </script>
+
+</body>
+</html>
